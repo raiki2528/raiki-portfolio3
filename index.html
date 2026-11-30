@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raiki Yamamoto — まだ見ぬ世界へ。</title>
+<meta name="description" content="山元来輝（Raiki Yamamoto）のポートフォリオ。懸け橋ブック代表／HabitAI代表／世界一周大学プロデューサー。">
+<style>
+  :root{
+    --blue:#2563eb; --purple:#7c3aed; --cyan:#06b6d4;
+    --grad:linear-gradient(90deg,var(--blue),var(--purple),var(--cyan));
+    --ink:#111827; --sub:#4b5563; --muted:#6b7280;
+    --bg:#ffffff; --bg-soft:#eef4ff; --bg-lav:#f3f0ff; --bg-pale:#f8faff;
+    --yellow:#ffd93b; --card:#ffffff;
+    --shadow:0 10px 30px rgba(37,99,235,.10), 0 2px 8px rgba(17,24,39,.05);
+    --radius:20px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.8; -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* scroll progress bar */
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--grad);z-index:200}
+
+  /* header */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(255,255,255,.88);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(17,24,39,.06);
+  }
+  .header-in{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:20px}
+  .logo{font-weight:900;letter-spacing:.14em;font-size:15px;white-space:nowrap}
+  .logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav{margin-left:auto;display:flex;gap:22px;font-size:13.5px;font-weight:700;color:var(--sub)}
+  nav a:hover{color:var(--blue)}
+  .lang-toggle{display:flex;border:1.5px solid #dbe4f5;border-radius:999px;overflow:hidden;flex-shrink:0}
+  .lang-toggle button{
+    border:none;background:#fff;padding:6px 14px;font-size:12.5px;font-weight:800;cursor:pointer;color:var(--muted);
+    font-family:inherit;
+  }
+  .lang-toggle button.active{background:var(--blue);color:#fff}
+  @media(max-width:760px){ nav{display:none} }
+
+  /* sections */
+  section{padding:110px 0;position:relative;overflow:hidden}
+  .sec-label{
+    font-style:italic;font-weight:700;letter-spacing:.08em;font-size:15px;color:var(--blue);
+    text-transform:uppercase;margin-bottom:14px;
+  }
+  h2{
+    font-size:clamp(28px,4.5vw,44px);font-weight:900;line-height:1.35;letter-spacing:.01em;margin-bottom:22px;
+  }
+  h2 .blue{color:var(--blue)}
+  .lead{color:var(--sub);font-size:16.5px;max-width:720px}
+  .watermark{
+    position:absolute;top:34px;right:-10px;font-style:italic;font-weight:900;
+    font-size:clamp(70px,13vw,150px);color:rgba(37,99,235,.055);pointer-events:none;white-space:nowrap;line-height:1;
+  }
+
+  /* fade-up */
+  .fade{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .fade.in{opacity:1;transform:none}
+
+  /* hero */
+  .hero{padding:170px 0 120px;background:linear-gradient(180deg,#f4f8ff 0%,#ffffff 78%)}
+  .hero-name{font-style:italic;font-weight:900;font-size:clamp(44px,8vw,84px);line-height:1.1;letter-spacing:.01em}
+  .hero-name .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero h1{font-size:clamp(30px,5.2vw,52px);font-weight:900;line-height:1.3;margin:22px 0 8px}
+  .hero h1 .blue{color:var(--blue)}
+  .hero-titles{font-weight:800;font-size:16px;color:var(--ink);margin-bottom:16px}
+  .hero-titles span{color:var(--muted);font-weight:600;margin:0 6px}
+  .hero .lead{margin-bottom:26px}
+  .badge{
+    display:inline-block;background:var(--yellow);color:#111827;font-weight:900;
+    padding:8px 18px;border-radius:999px;font-size:15px;box-shadow:0 4px 14px rgba(255,217,59,.45);
+  }
+  .hero-note{color:var(--muted);font-size:14px;margin-top:18px}
+  .hero-visual{position:relative;margin-top:56px;min-height:230px}
+  .profile-card{
+    width:230px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:18px;text-align:center;margin:0 auto;
+  }
+  .profile-card img{width:150px;height:150px;object-fit:cover;border-radius:50%;margin:0 auto 12px}
+  .profile-card .pname{font-weight:900;font-size:16px}
+  .profile-card .prole{font-size:12.5px;color:var(--muted);line-height:1.6}
+  .float-card{
+    position:absolute;background:var(--card);border-radius:16px;box-shadow:var(--shadow);
+    padding:14px 20px;font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:10px;
+  }
+  .float-card .dot{width:10px;height:10px;border-radius:50%;background:var(--grad);flex-shrink:0}
+  .fc1{top:6px;left:4%}
+  .fc2{bottom:16px;right:4%}
+  @media(max-width:760px){ .float-card{position:static;margin:14px auto 0;width:fit-content} .hero-visual{min-height:0} }
+
+  /* stats */
+  .stats{background:var(--bg)}
+  .stat-card{
+    background:var(--bg-pale);border:1px solid #e3ecff;border-radius:var(--radius);
+    padding:44px 30px;text-align:center;max-width:520px;margin:0 auto;box-shadow:var(--shadow);
+  }
+  .stat-num{font-size:64px;font-weight:900;color:var(--blue);line-height:1.1}
+  .stat-label{font-weight:800;font-size:16px;margin-top:6px}
+  .stat-sub{color:var(--muted);font-size:13.5px}
+
+  /* about */
+  .about{background:var(--bg-soft)}
+  .cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+  @media(max-width:860px){ .cards3{grid-template-columns:1fr} }
+  .axis-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:34px 28px}
+  .axis-card .axis-en{font-style:italic;font-weight:900;font-size:22px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .axis-card h3{font-size:19px;font-weight:900;margin:6px 0 12px}
+  .axis-card p{color:var(--sub);font-size:15px}
+
+  /* vision */
+  .vision{background:var(--bg)}
+  .dream-list{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+  @media(max-width:860px){ .dream-list{grid-template-columns:1fr} }
+  .dream-card{background:var(--bg-pale);border:1px solid #e3ecff;border-radius:var(--radius);padding:30px 26px}
+  .dream-card h3{font-size:17px;font-weight:900;color:var(--blue);margin-bottom:12px}
+  .dream-card p{font-size:15px;color:var(--ink)}
+  .dream-imgs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
+  @media(max-width:640px){ .dream-imgs{grid-template-columns:1fr} }
+  .dream-imgs figure{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}
+  .dream-imgs img{border-radius:12px;width:100%}
+  .dream-imgs figcaption{font-size:13px;color:var(--muted);text-align:center;padding-top:10px;font-weight:700}
+
+  /* japan to the world */
+  .world{background:var(--bg-lav)}
+  .world-items{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+  @media(max-width:860px){ .world-items{grid-template-columns:1fr} }
+  .world-item{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+  .world-item h3{font-size:16.5px;font-weight:900;margin-bottom:8px}
+  .world-item p{color:var(--sub);font-size:15px}
+
+  /* works */
+  .works{background:var(--bg)}
+  .work-list{margin-top:36px;border-top:1px solid #e5eaf5}
+  .work-item{
+    display:flex;align-items:center;gap:22px;padding:26px 10px;border-bottom:1px solid #e5eaf5;
+    cursor:pointer;transition:background .2s,padding-left .2s;background:transparent;border-left:none;border-right:none;border-top:none;
+    width:100%;text-align:left;font-family:inherit;
+  }
+  .work-item:hover{background:var(--bg-pale);padding-left:20px}
+  .work-num{font-size:30px;font-weight:900;color:var(--blue);font-style:italic;min-width:56px}
+  .work-main{flex:1}
+  .work-title{font-size:19px;font-weight:900}
+  .work-role{font-size:13px;color:var(--muted);font-weight:700}
+  .work-line{color:var(--sub);font-size:14.5px}
+  .work-arrow{font-size:20px;color:var(--blue);font-weight:900}
+  .photo-slot{
+    margin-top:34px;border:2px dashed #c3d4f7;border-radius:var(--radius);background:var(--bg-pale);
+    padding:44px 24px;text-align:center;color:var(--muted);font-weight:700;font-size:14.5px;
+  }
+  .photo-slot .ph-icon{font-size:30px;display:block;margin-bottom:8px}
+
+  /* modal */
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(17,24,39,.55);z-index:300;display:none;
+    align-items:center;justify-content:center;padding:20px;
+  }
+  .modal-backdrop.open{display:flex}
+  .modal{
+    background:#fff;border-radius:24px;max-width:620px;width:100%;max-height:84vh;overflow-y:auto;
+    padding:40px 38px;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.25);
+  }
+  .modal .m-num{font-style:italic;font-weight:900;color:var(--blue);font-size:20px}
+  .modal h3{font-size:25px;font-weight:900;margin:6px 0 4px}
+  .modal .m-role{color:var(--muted);font-weight:700;font-size:13.5px;margin-bottom:16px}
+  .modal .m-line{font-weight:800;font-size:16.5px;margin-bottom:14px}
+  .modal .m-detail{color:var(--sub);font-size:15.5px;white-space:pre-line}
+  .modal-close{
+    position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:none;
+    background:var(--bg-soft);font-size:17px;cursor:pointer;font-weight:900;color:var(--ink);
+  }
+
+  /* lectures */
+  .lectures{background:var(--bg-soft)}
+  .lec-list{margin-top:36px;display:flex;flex-direction:column;gap:14px}
+  .lec-item{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:20px 26px;display:flex;gap:22px;align-items:baseline}
+  .lec-date{font-weight:900;color:var(--blue);white-space:nowrap;font-size:14.5px;min-width:110px}
+  .lec-text{font-size:15px}
+  @media(max-width:640px){ .lec-item{flex-direction:column;gap:4px} }
+
+  /* blog */
+  .blog{background:var(--bg)}
+  .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+  @media(max-width:960px){ .blog-grid{grid-template-columns:1fr} }
+  .post-card{background:var(--bg-pale);border:1px solid #e3ecff;border-radius:var(--radius);padding:28px;display:flex;flex-direction:column}
+  .post-date{font-size:13px;font-weight:800;color:var(--blue);letter-spacing:.05em}
+  .post-title{font-size:17.5px;font-weight:900;line-height:1.55;margin:8px 0 10px}
+  .post-excerpt{color:var(--sub);font-size:14.5px}
+  .post-body{display:none;margin-top:14px;border-top:1px dashed #c9d8f8;padding-top:14px}
+  .post-body.open{display:block}
+  .post-body p{font-size:14.5px;color:var(--ink);margin-bottom:12px}
+  .post-more{
+    margin-top:auto;padding-top:16px;background:none;border:none;color:var(--blue);font-weight:900;
+    font-size:14px;cursor:pointer;text-align:left;font-family:inherit;
+  }
+
+  /* career */
+  .career{background:var(--bg-lav)}
+  .timeline{margin-top:40px;position:relative;padding-left:28px}
+  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:3px;background:var(--grad);border-radius:2px}
+  .tl-item{position:relative;padding-bottom:30px}
+  .tl-item::before{
+    content:"";position:absolute;left:-27px;top:8px;width:13px;height:13px;border-radius:50%;
+    background:#fff;border:3.5px solid var(--blue);
+  }
+  .tl-where{font-weight:900;font-size:16.5px}
+  .tl-where span{color:var(--blue)}
+  .tl-text{color:var(--sub);font-size:15px;max-width:760px}
+
+  /* profile */
+  .profile-sec{background:var(--bg)}
+  .profile-box{
+    display:flex;gap:34px;align-items:center;background:var(--bg-pale);border:1px solid #e3ecff;
+    border-radius:var(--radius);padding:38px;box-shadow:var(--shadow);margin-top:36px;flex-wrap:wrap;
+  }
+  .profile-box img{width:150px;height:150px;border-radius:50%;object-fit:cover}
+  .profile-box .pf-name{font-size:22px;font-weight:900}
+  .profile-box .pf-name span{font-style:italic;color:var(--muted);font-size:16px;margin-left:8px}
+  .profile-box ul{list-style:none;color:var(--sub);font-size:15px;margin-top:8px}
+  .profile-box li::before{content:"— ";color:var(--blue);font-weight:900}
+
+  /* cta */
+  .cta{background:linear-gradient(135deg,#eef4ff,#f3f0ff 55%,#e6fbff);text-align:center}
+  .cta .big{font-style:italic;font-weight:900;font-size:clamp(42px,7vw,72px)}
+  .cta .big .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .cta p{color:var(--sub);margin:16px auto 30px;max-width:560px}
+  .cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:14px 30px;border-radius:999px;font-weight:900;font-size:15px;
+    background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.3);transition:transform .15s;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue);box-shadow:none}
+
+  /* footer */
+  footer{background:#0f172a;color:#cbd5e1;padding:52px 0 40px}
+  .foot-logo{font-weight:900;letter-spacing:.14em;color:#fff;font-size:16px}
+  .foot-tag{font-style:italic;color:#94a3b8;margin:6px 0 20px}
+  .foot-links{display:flex;gap:22px;font-size:14px;font-weight:700;flex-wrap:wrap}
+  .foot-links a:hover{color:#fff}
+  .foot-copy{margin-top:28px;font-size:12.5px;color:#64748b}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header>
+  <div class="header-in">
+    <a class="logo" href="#top">RAIKI <span>YAMAMOTO</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#vision">Vision</a>
+      <a href="#works">Works</a>
+      <a href="#lectures">Lectures</a>
+      <a href="#blog">Blog</a>
+      <a href="#career">Career</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button id="btn-ja" class="active" type="button">JP</button>
+      <button id="btn-en" type="button">EN</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-name fade">Raiki <span class="grad">Yamamoto</span></div>
+    <h1 class="fade" data-i18n-html="hero_h1">まだ見ぬ<span class="blue">世界</span>へ。</h1>
+    <div class="hero-titles fade">
+      <span style="margin:0" data-i18n="title1">懸け橋ブック代表</span><span>／</span><span style="margin:0" data-i18n="title2">HabitAI代表</span><span>／</span><span style="margin:0" data-i18n="title3">世界一周大学プロデューサー</span>
+    </div>
+    <p class="lead fade" data-i18n="hero_lead">つながり、AI、旅。鹿児島出身の若手グローバル起業家。日本人が、日本の未来にワクワクできる社会をつくります。</p>
+    <div class="fade"><span class="badge" data-i18n="hero_badge">LinkedIn フォロワー 7,300</span></div>
+    <p class="hero-note fade" data-i18n="hero_note">現在地は東京。日本全国、世界各国を飛び回っています。</p>
+
+    <div class="hero-visual fade">
+      <div class="float-card fc1"><span class="dot"></span><span data-i18n="fc1">モリアゲJAPAN 主催</span></div>
+      <div class="profile-card">
+        <img src="profile.jpg" alt="Raiki Yamamoto">
+        <div class="pname" data-i18n="pname">山元 来輝</div>
+        <div class="prole" data-i18n="prole">懸け橋ブック代表／HabitAI代表<br>世界一周大学プロデューサー</div>
+      </div>
+      <div class="float-card fc2"><span class="dot"></span><span data-i18n="fc2">2036年の夢を持つ</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" style="padding-top:20px">
+  <div class="wrap">
+    <div class="stat-card fade">
+      <div class="stat-num">7,300</div>
+      <div class="stat-label" data-i18n="stat_label">LinkedInフォロワー</div>
+      <div class="stat-sub" data-i18n="stat_sub">活動の中心はLinkedIn。日々の学びと実践を発信しています。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="watermark">About</div>
+  <div class="wrap">
+    <div class="sec-label fade">About</div>
+    <h2 class="fade" data-i18n-html="about_h2">出会いが、人生の<span class="blue">選択肢</span>を増やす。</h2>
+    <div class="cards3">
+      <div class="axis-card fade">
+        <div class="axis-en">Connection</div>
+        <h3 data-i18n="ax1_t">つながり</h3>
+        <p data-i18n="ax1_p">出会いが人生の選択肢を増やす。人との出会いの一つひとつが、すべての事業の原点です。</p>
+      </div>
+      <div class="axis-card fade">
+        <div class="axis-en">AI</div>
+        <h3 data-i18n="ax2_t">人工知能</h3>
+        <p data-i18n="ax2_p">AIを味方につける仕組みづくり。テクノロジーを、一部の人だけの力にしない。</p>
+      </div>
+      <div class="axis-card fade">
+        <div class="axis-en">Travel</div>
+        <h3 data-i18n="ax3_t">旅</h3>
+        <p data-i18n="ax3_p">日本中、世界中を動き回りながら働く。移動しながら学び、現場で確かめる。動き回ることそのものが、視野を広げてくれる。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="vision" id="vision">
+  <div class="watermark">Vision 2036</div>
+  <div class="wrap">
+    <div class="sec-label fade">Vision</div>
+    <h2 class="fade" data-i18n-html="vision_h2">2036年、ぼくはこう<span class="blue">生きている</span>。</h2>
+    <p class="lead fade" data-i18n="vision_lead">中川志学塾で手書きした、ぼくの「夢宣言（Dream Statement）」です。</p>
+    <div class="dream-list">
+      <div class="dream-card fade">
+        <h3 data-i18n="dr1_t">世界一周大学</h3>
+        <p data-i18n="dr1_p">2036年、私は世界一周大学の生徒が自分のコンパスを見つけることをサポートし、彼らが自分のコンパスを持って語り合いながら、世界30か国以上の人と、それぞれの国の伝統の服を着て、その国のご飯を囲む食卓を一緒に囲んでいる。</p>
+      </div>
+      <div class="dream-card fade">
+        <h3 data-i18n="dr2_t">懸け橋ブック</h3>
+        <p data-i18n="dr2_p">2036年、私は懸け橋ブックで100万人の人に自分史を届け、本が時代や人をつなぐ懸け橋となり、100万冊の自分史がある図書館を作っている。</p>
+      </div>
+      <div class="dream-card fade">
+        <h3 data-i18n="dr3_t">家族</h3>
+        <p data-i18n="dr3_p">2036年、私は家族に感謝と愛情を届け、年に4回の海外旅行を実現し、豊かな時間を過ごしている。</p>
+      </div>
+    </div>
+    <div class="dream-imgs fade">
+      <figure>
+        <img src="dream1.jpg" alt="Dream Statement 1">
+        <figcaption data-i18n="dream_cap1">手書きの夢宣言（1）</figcaption>
+      </figure>
+      <figure>
+        <img src="dream2.jpg" alt="Dream Statement 2">
+        <figcaption data-i18n="dream_cap2">手書きの夢宣言（2）</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- JAPAN TO THE WORLD -->
+<section class="world" id="world">
+  <div class="watermark">To the World</div>
+  <div class="wrap">
+    <div class="sec-label fade">Initiative</div>
+    <h2 class="fade" data-i18n-html="world_h2">日本を、<span class="blue">世界</span>へ。</h2>
+    <p class="lead fade" data-i18n-html="world_lead">日本の技術や文化には、世界に届く価値がある。それを広めるために必要なのは、<strong>人材と、情報と、コネクション</strong>。その3つを育て、つなぐ側に回るための準備を進めている。</p>
+    <div class="world-items">
+      <div class="world-item fade">
+        <h3 data-i18n="w1_t">アメリカの日系企業へのインタビュー</h3>
+        <p data-i18n="w1_p">米国に進出する日本企業に話を聞き、ポッドキャスト・メルマガ・YouTubeで発信する準備を進めている。現地の生の情報とコネクションを貯める取り組み。</p>
+      </div>
+      <div class="world-item fade">
+        <h3 data-i18n="w2_t">グローバルAI人材の教育</h3>
+        <p data-i18n="w2_p">グローバル人材を「グローバルAI人材」に変えるための教育を行っている（HabitAIのアメリカ駐在員向け展開）。</p>
+      </div>
+      <div class="world-item fade">
+        <h3 data-i18n="w3_t">最初の一歩</h3>
+        <p data-i18n="w3_p">ReW株式会社の木材加工技術のアメリカ展開を手がけるため、地道に準備を進めている。</p>
+      </div>
+      <div class="world-item fade">
+        <h3 data-i18n="w4_t">目指す姿</h3>
+        <p data-i18n="w4_p">技術に限らず、IPや食など「日本のいいもの」を、人材・情報・コネクションという側面から世界へ広める支援ができるようになる。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section class="works" id="works">
+  <div class="watermark">Works</div>
+  <div class="wrap">
+    <div class="sec-label fade">Works</div>
+    <h2 class="fade" data-i18n-html="works_h2">いま、<span class="blue">取り組んでいる</span>こと。</h2>
+    <p class="lead fade" data-i18n="works_lead">各項目をクリックすると、詳しい内容が開きます。</p>
+    <div class="work-list fade" id="workList"></div>
+    <div class="photo-slot fade">
+      <span class="ph-icon">📷</span>
+      <span data-i18n="photo_slot">写真準備中 — 武蔵浦和のレンタルスペースと、毎週の交流会の様子を掲載予定です</span>
+    </div>
+  </div>
+</section>
+
+<!-- LECTURES -->
+<section class="lectures" id="lectures">
+  <div class="watermark">Lectures</div>
+  <div class="wrap">
+    <div class="sec-label fade">Lectures</div>
+    <h2 class="fade" data-i18n-html="lec_h2">講演・登壇・<span class="blue">主催</span>実績。</h2>
+    <div class="lec-list">
+      <div class="lec-item fade"><div class="lec-date">2026.11</div><div class="lec-text" data-i18n="lec1">SPIKES（東京イノベーションベース）にて、有路翔太（bioshok）と「AIは人類を滅ぼすのか」をテーマに対談登壇</div></div>
+      <div class="lec-item fade"><div class="lec-date">2026.11</div><div class="lec-text" data-i18n="lec2">モリアゲJAPAN 第1回 主催（約40名）</div></div>
+      <div class="lec-item fade"><div class="lec-date">2026.10.26</div><div class="lec-text" data-i18n="lec3">LinkedInオフィスにて、世界一周大学向けのLinkedIn講座を実施（石坂誠さん、鈴木孝輔さんと共に）</div></div>
+      <div class="lec-item fade"><div class="lec-date" data-i18n="lec4d">2027.01（予定）</div><div class="lec-text" data-i18n="lec4">モリアゲJAPAN 第2回 主催（中川いち朗 ゲスト）</div></div>
+      <div class="lec-item fade"><div class="lec-date" data-i18n="lec5d">アメリカ留学中</div><div class="lec-text" data-i18n="lec5">グローバルキャリアコミュニティのリーダーとして、毎月平均100名超のイベントと、GAFAM等トップ企業への企業訪問を企画・集客・運営</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog" id="blog">
+  <div class="watermark">Blog</div>
+  <div class="wrap">
+    <div class="sec-label fade">Blog</div>
+    <h2 class="fade" data-i18n-html="blog_h2">最近の活動と、<span class="blue">考えたこと</span>。</h2>
+    <p class="lead fade" data-i18n="blog_lead">講演やイベントの記録と、日々考えていることを週2回ほど書いています。</p>
+    <div class="blog-grid fade" id="blogGrid"></div>
+  </div>
+</section>
+
+<!-- CAREER -->
+<section class="career" id="career">
+  <div class="watermark">Career</div>
+  <div class="wrap">
+    <div class="sec-label fade">Career</div>
+    <h2 class="fade" data-i18n-html="career_h2">これまでの<span class="blue">歩み</span>。</h2>
+    <div class="timeline">
+      <div class="tl-item fade"><div class="tl-where" data-i18n="c1_w">鹿児島</div><div class="tl-text" data-i18n="c1_t">生まれ育つ。</div></div>
+      <div class="tl-item fade"><div class="tl-where" data-i18n="c2_w">高校卒業後</div><div class="tl-text" data-i18n="c2_t">渡米。語学学校へ。</div></div>
+      <div class="tl-item fade"><div class="tl-where" data-i18n="c3_w">アメリカ</div><div class="tl-text" data-i18n="c3_t">グローバルキャリアコミュニティでリーダーを務める。毎月平均100名を超える参加者のイベントを企画・集客・運営し、シアトルやサンフランシスコのGAFAMをはじめとするトップ企業へ、留学生を連れて企業訪問をする企画も運営。留学アシスタントも経験。</div></div>
+      <div class="tl-item fade"><div class="tl-where" data-i18n="c4_w">アメリカ</div><div class="tl-text" data-i18n="c4_t">ワシントン州シアトルでインターン。AI推進室で働き、社内のAI活用を推進する仕組みづくりを担当。</div></div>
+      <div class="tl-item fade"><div class="tl-where">2025.08</div><div class="tl-text" data-i18n="c5_t">ワシントン州で自転車事故に遭い、帰国。鹿児島で療養。</div></div>
+      <div class="tl-item fade"><div class="tl-where" data-i18n="c6_w">山梨</div><div class="tl-text" data-i18n="c6_t">リゾートバイト先で大富豪と出会い、その場で付き人に迎えられる。</div></div>
+      <div class="tl-item fade"><div class="tl-where" data-i18n="c7_w">東京</div><div class="tl-text" data-i18n="c7_t">懸け橋ブック、HabitAIを創業。世界一周大学プロデューサー、モリアゲJAPAN主催。</div></div>
+      <div class="tl-item fade"><div class="tl-where" data-i18n="c8_w">現在</div><div class="tl-text" data-i18n="c8_t">日本全国・世界を飛び回りながら、事業と学びを続けている。</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section class="profile-sec" id="profile">
+  <div class="watermark">Profile</div>
+  <div class="wrap">
+    <div class="sec-label fade">Profile</div>
+    <h2 class="fade" data-i18n-html="profile_h2">プロフィール。</h2>
+    <div class="profile-box fade">
+      <img src="profile.jpg" alt="Raiki Yamamoto">
+      <div>
+        <div class="pf-name"><span style="font-style:normal;color:var(--ink);margin:0" data-i18n="pf_name">山元 来輝</span><span>Raiki Yamamoto</span></div>
+        <ul>
+          <li data-i18n="pf1">鹿児島出身／東京拠点</li>
+          <li data-i18n="pf2">懸け橋ブック代表・HabitAI代表・世界一周大学プロデューサー</li>
+          <li data-i18n="pf3">興味：戦争の記憶を次世代へ伝えること、災害の現場で自分にできる支援を続けること</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACT -->
+<section class="cta" id="contact">
+  <div class="wrap">
+    <div class="big fade">Let's <span class="grad">talk.</span></div>
+    <p class="fade" data-i18n="cta_p">講演・AI研修・イベント登壇・取材のご相談は、LinkedIn・Instagram・メールからお気軽にどうぞ。</p>
+    <div class="cta-btns fade">
+      <a class="btn" id="ctaLinkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" id="ctaInstagram" href="#" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn ghost" id="ctaEmail" href="#">Email</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-logo">RAIKI YAMAMOTO</div>
+    <div class="foot-tag" data-i18n="foot_tag">まだ見ぬ世界へ。</div>
+    <div class="foot-links">
+      <a id="footLinkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a id="footInstagram" href="#" target="_blank" rel="noopener">Instagram</a>
+      <a id="footEmail" href="#">Email</a>
+    </div>
+    <div class="foot-copy">© 2026 Raiki Yamamoto</div>
+  </div>
+</footer>
+
+<!-- WORKS MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close">✕</button>
+    <div class="m-num" id="modalNum"></div>
+    <h3 id="modalTitle"></h3>
+    <div class="m-role" id="modalRole"></div>
+    <div class="m-line" id="modalLine"></div>
+    <div class="m-detail" id="modalDetail"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ★ SNSリンク設定（ここを書き換えるだけで全リンクが差し替わります）
+   LinkedIn / Instagram の正確なプロフィールURLが分かったら、
+   下の2行のURLを差し替えてください。
+   ============================================================ */
+const SNS = {
+  linkedin:  "https://www.linkedin.com/in/raiki-yamamoto-047106277/",
+  instagram: "https://www.instagram.com/raiki_aer/?hl=ja",
+  email:     "raiki.yamamoto10@gmail.com"
+};
+
+/* ---------- 静的テキストの辞書 ---------- */
+const I18N = {
+  ja: {
+    hero_h1: 'まだ見ぬ<span class="blue">世界</span>へ。',
+    title1: "懸け橋ブック代表", title2: "HabitAI代表", title3: "世界一周大学プロデューサー",
+    hero_lead: "つながり、AI、旅。鹿児島出身の若手グローバル起業家。日本人が、日本の未来にワクワクできる社会をつくります。",
+    hero_badge: "LinkedIn フォロワー 7,300",
+    hero_note: "現在地は東京。日本全国、世界各国を飛び回っています。",
+    fc1: "モリアゲJAPAN 主催", fc2: "2036年の夢を持つ",
+    pname: "山元 来輝",
+    prole: "懸け橋ブック代表／HabitAI代表<br>世界一周大学プロデューサー",
+    stat_label: "LinkedInフォロワー",
+    stat_sub: "活動の中心はLinkedIn。日々の学びと実践を発信しています。",
+    about_h2: '出会いが、人生の<span class="blue">選択肢</span>を増やす。',
+    ax1_t: "つながり", ax1_p: "出会いが人生の選択肢を増やす。人との出会いの一つひとつが、すべての事業の原点です。",
+    ax2_t: "人工知能", ax2_p: "AIを味方につける仕組みづくり。テクノロジーを、一部の人だけの力にしない。",
+    ax3_t: "旅", ax3_p: "日本中、世界中を動き回りながら働く。移動しながら学び、現場で確かめる。動き回ることそのものが、視野を広げてくれる。",
+    vision_h2: '2036年、ぼくはこう<span class="blue">生きている</span>。',
+    vision_lead: "中川志学塾で手書きした、ぼくの「夢宣言（Dream Statement）」です。",
+    dr1_t: "世界一周大学",
+    dr1_p: "2036年、私は世界一周大学の生徒が自分のコンパスを見つけることをサポートし、彼らが自分のコンパスを持って語り合いながら、世界30か国以上の人と、それぞれの国の伝統の服を着て、その国のご飯を囲む食卓を一緒に囲んでいる。",
+    dr2_t: "懸け橋ブック",
+    dr2_p: "2036年、私は懸け橋ブックで100万人の人に自分史を届け、本が時代や人をつなぐ懸け橋となり、100万冊の自分史がある図書館を作っている。",
+    dr3_t: "家族",
+    dr3_p: "2036年、私は家族に感謝と愛情を届け、年に4回の海外旅行を実現し、豊かな時間を過ごしている。",
+    dream_cap1: "手書きの夢宣言（1）", dream_cap2: "手書きの夢宣言（2）",
+    world_h2: '日本を、<span class="blue">世界</span>へ。',
+    world_lead: '日本の技術や文化には、世界に届く価値がある。それを広めるために必要なのは、<strong>人材と、情報と、コネクション</strong>。その3つを育て、つなぐ側に回るための準備を進めている。',
+    w1_t: "アメリカの日系企業へのインタビュー",
+    w1_p: "米国に進出する日本企業に話を聞き、ポッドキャスト・メルマガ・YouTubeで発信する準備を進めている。現地の生の情報とコネクションを貯める取り組み。",
+    w2_t: "グローバルAI人材の教育",
+    w2_p: "グローバル人材を「グローバルAI人材」に変えるための教育を行っている（HabitAIのアメリカ駐在員向け展開）。",
+    w3_t: "最初の一歩",
+    w3_p: "ReW株式会社の木材加工技術のアメリカ展開を手がけるため、地道に準備を進めている。",
+    w4_t: "目指す姿",
+    w4_p: "技術に限らず、IPや食など「日本のいいもの」を、人材・情報・コネクションという側面から世界へ広める支援ができるようになる。",
+    works_h2: 'いま、<span class="blue">取り組んでいる</span>こと。',
+    works_lead: "各項目をクリックすると、詳しい内容が開きます。",
+    photo_slot: "写真準備中 — 武蔵浦和のレンタルスペースと、毎週の交流会の様子を掲載予定です",
+    lec_h2: '講演・登壇・<span class="blue">主催</span>実績。',
+    lec1: "SPIKES（東京イノベーションベース）にて、有路翔太（bioshok）と「AIは人類を滅ぼすのか」をテーマに対談登壇",
+    lec2: "モリアゲJAPAN 第1回 主催（約40名）",
+    lec3: "LinkedInオフィスにて、世界一周大学向けのLinkedIn講座を実施（石坂誠さん、鈴木孝輔さんと共に）",
+    lec4d: "2027.01（予定）", lec4: "モリアゲJAPAN 第2回 主催（中川いち朗 ゲスト）",
+    lec5d: "アメリカ留学中",
+    lec5: "グローバルキャリアコミュニティのリーダーとして、毎月平均100名超のイベントと、GAFAM等トップ企業への企業訪問を企画・集客・運営",
+    blog_h2: '最近の活動と、<span class="blue">考えたこと</span>。',
+    blog_lead: "講演やイベントの記録と、日々考えていることを週2回ほど書いています。",
+    career_h2: 'これまでの<span class="blue">歩み</span>。',
+    c1_w: "鹿児島", c1_t: "生まれ育つ。",
+    c2_w: "高校卒業後", c2_t: "渡米。語学学校へ。",
+    c3_w: "アメリカ",
+    c3_t: "グローバルキャリアコミュニティでリーダーを務める。毎月平均100名を超える参加者のイベントを企画・集客・運営し、シアトルやサンフランシスコのGAFAMをはじめとするトップ企業へ、留学生を連れて企業訪問をする企画も運営。留学アシスタントも経験。",
+    c4_w: "アメリカ",
+    c4_t: "ワシントン州シアトルでインターン。AI推進室で働き、社内のAI活用を推進する仕組みづくりを担当。",
+    c5_t: "ワシントン州で自転車事故に遭い、帰国。鹿児島で療養。",
+    c6_w: "山梨", c6_t: "リゾートバイト先で大富豪と出会い、その場で付き人に迎えられる。",
+    c7_w: "東京", c7_t: "懸け橋ブック、HabitAIを創業。世界一周大学プロデューサー、モリアゲJAPAN主催。",
+    c8_w: "現在", c8_t: "日本全国・世界を飛び回りながら、事業と学びを続けている。",
+    profile_h2: "プロフィール。",
+    pf_name: "山元 来輝",
+    pf1: "鹿児島出身／東京拠点",
+    pf2: "懸け橋ブック代表・HabitAI代表・世界一周大学プロデューサー",
+    pf3: "興味：戦争の記憶を次世代へ伝えること、災害の現場で自分にできる支援を続けること",
+    cta_p: "講演・AI研修・イベント登壇・取材のご相談は、LinkedIn・Instagram・メールからお気軽にどうぞ。",
+    foot_tag: "まだ見ぬ世界へ。",
+    read_more: "続きを読む ▾", read_less: "閉じる ▴"
+  },
+  en: {
+    hero_h1: 'Toward a <span class="blue">world</span> yet unseen.',
+    title1: "Founder, Kakehashi Book", title2: "Founder, HabitAI", title3: "Producer, Sekai Isshu Daigaku",
+    hero_lead: "Connection, AI, and travel. A young global entrepreneur from Kagoshima, Japan — building a society where Japanese people can feel excited about Japan's future.",
+    hero_badge: "7,300 LinkedIn followers",
+    hero_note: "Based in Tokyo — traveling all over Japan and the world.",
+    fc1: "Host of Moriage JAPAN", fc2: "Holding a dream for 2036",
+    pname: "Raiki Yamamoto",
+    prole: "Founder, Kakehashi Book / HabitAI<br>Producer, Sekai Isshu Daigaku",
+    stat_label: "LinkedIn followers",
+    stat_sub: "LinkedIn is the center of my activity — I share what I learn and practice every day.",
+    about_h2: 'Every meeting widens your <span class="blue">choices</span> in life.',
+    ax1_t: "Connection", ax1_p: "Every meeting widens the choices in your life. Each encounter with another person is the starting point of everything I do.",
+    ax2_t: "Artificial Intelligence", ax2_p: "Building systems that put AI on your side. Technology should never be a power reserved for a few.",
+    ax3_t: "Travel", ax3_p: "Working while moving around Japan and the world. Learning as I move, checking things on the ground. Moving itself widens my view.",
+    vision_h2: 'In 2036, this is how I am <span class="blue">living</span>.',
+    vision_lead: "My Dream Statements, handwritten at the Nakagawa Shigakujuku seminar.",
+    dr1_t: "Sekai Isshu Daigaku",
+    dr1_p: "In 2036, I am supporting the students of Sekai Isshu Daigaku in finding their own compass, and sharing a table — wearing the traditional clothes of more than 30 countries and eating their food together — with people from all over the world.",
+    dr2_t: "Kakehashi Book",
+    dr2_p: "In 2036, I am delivering personal histories to one million people through Kakehashi Book, and building a library that holds one million personal histories, where books become a bridge between eras and people.",
+    dr3_t: "Family",
+    dr3_p: "In 2036, I am giving my family gratitude and love, taking four trips abroad together every year, and spending rich time with them.",
+    dream_cap1: "My handwritten Dream Statement (1)", dream_cap2: "My handwritten Dream Statement (2)",
+    world_h2: 'Bringing Japan to the <span class="blue">world</span>.',
+    world_lead: 'Japanese technology and culture hold value the world deserves to know. What it takes to spread them is <strong>people, information, and connections</strong>. I am preparing to stand on the side that grows all three and links them together.',
+    w1_t: "Interviewing Japanese companies in the US",
+    w1_p: "Interviewing Japanese companies expanding into the United States, and preparing to share their stories through podcasts, newsletters, and YouTube — a way to gather first-hand information and connections on the ground.",
+    w2_t: "Educating global AI talent",
+    w2_p: "Education that turns global talent into “global AI talent” (including HabitAI programs for Japanese expatriates in the US).",
+    w3_t: "The first step",
+    w3_p: "Steadily preparing to bring ReW Inc.'s wood-processing technology to the US market.",
+    w4_t: "The goal",
+    w4_p: "To become someone who can help spread the good things of Japan — not only technology, but also IP and food — to the world, through people, information, and connections.",
+    works_h2: 'What I am <span class="blue">working on</span> now.',
+    works_lead: "Click any item to see the details.",
+    photo_slot: "Photos coming soon — scenes from the Musashi-Urawa rental space and the weekly exchange meetings will be posted here.",
+    lec_h2: 'Talks, appearances, and events <span class="blue">hosted</span>.',
+    lec1: "Panel talk at SPIKES (Tokyo Innovation Base) with Shota Ariji (bioshok) on the theme “Will AI destroy humanity?”",
+    lec2: "Hosted Moriage JAPAN Vol. 1 (about 40 attendees)",
+    lec3: "LinkedIn seminar for Sekai Isshu Daigaku at the LinkedIn office (with Makoto Ishizaka and Kosuke Suzuki)",
+    lec4d: "Jan 2027 (planned)", lec4: "Hosting Moriage JAPAN Vol. 2 (guest: Ichiro Nakagawa)",
+    lec5d: "While studying in the US",
+    lec5: "As a leader of a global career community, planned, promoted, and ran monthly events with over 100 attendees on average, plus company visits to top firms including the GAFAM companies",
+    blog_h2: 'Recent activity and <span class="blue">thoughts</span>.',
+    blog_lead: "Notes from talks and events, and what I am thinking about — updated about twice a week.",
+    career_h2: 'The <span class="blue">journey</span> so far.',
+    c1_w: "Kagoshima", c1_t: "Born and raised.",
+    c2_w: "After high school", c2_t: "Moved to the United States. Attended a language school.",
+    c3_w: "United States",
+    c3_t: "Served as a leader of a global career community. Planned, promoted, and ran events averaging over 100 participants a month, and organized company visits taking international students to top companies, including GAFAM firms in Seattle and San Francisco. Also worked as a study-abroad assistant.",
+    c4_w: "United States",
+    c4_t: "Internship in Seattle, Washington. Worked in an AI promotion office, building systems to drive AI adoption inside the company.",
+    c5_t: "Injured in a bicycle accident in Washington State and returned to Japan. Recovered in Kagoshima.",
+    c6_w: "Yamanashi", c6_t: "Met a billionaire while working at a resort job, and was invited on the spot to become his attendant.",
+    c7_w: "Tokyo", c7_t: "Founded Kakehashi Book and HabitAI. Producer of Sekai Isshu Daigaku, host of Moriage JAPAN.",
+    c8_w: "Today", c8_t: "Traveling across Japan and the world, while continuing to build businesses and keep learning.",
+    profile_h2: "Profile.",
+    pf_name: "Raiki Yamamoto",
+    pf1: "From Kagoshima / Based in Tokyo",
+    pf2: "Founder of Kakehashi Book and HabitAI; Producer of Sekai Isshu Daigaku",
+    pf3: "Interests: passing down memories of war to the next generation, and continuing to support disaster-affected areas in whatever way I can",
+    cta_p: "For talks, AI training, event appearances, or media inquiries, feel free to reach me on LinkedIn, Instagram, or by email.",
+    foot_tag: "Toward a world yet unseen.",
+    read_more: "Read more ▾", read_less: "Close ▴"
+  }
+};
+
+/* ---------- Works データ（クリックでモーダル） ---------- */
+const WORKS = [
+  { num:"01",
+    ja:{ title:"懸け橋ブック", role:"代表・創業", line:"一人の人生を、20ページの本にする。",
+         detail:"一人の人生を丁寧に聞き取り、20ページのマガジン形式の本に仕上げる「自分史」制作事業。戦争の記憶を次世代へ残したいという思いが原点の一つ。メンバー14人のチームで運営し、一人ひとりの声・表情・記憶を未来へつなぐ。現在は本格始動に向けた準備中。" },
+    en:{ title:"Kakehashi Book", role:"Founder & Representative", line:"Turning one person's life into a 20-page book.",
+         detail:"A service that carefully interviews one person about their life and turns it into a 20-page magazine-style book — a personal history. One of its roots is the wish to pass down memories of war to the next generation. Run by a team of 14 members, it carries each person's voice, expressions, and memories into the future. Currently in preparation for a full launch." } },
+  { num:"02",
+    ja:{ title:"HabitAI", role:"代表・創業", line:"AIと、習慣と、マインドセットを教える。",
+         detail:"AIの使い方だけでなく、習慣・考え方・マインドセットまでを育てる伴走プログラム。AIを学び続けられる環境と、続く仕組みを届けている。アメリカ駐在員向けの展開も準備中（グローバルAI人材の育成）。" },
+    en:{ title:"HabitAI", role:"Founder & Representative", line:"Teaching AI, habits, and mindset.",
+         detail:"A coaching program that builds not only AI skills, but also habits, ways of thinking, and mindset. It offers an environment and a system that help people keep learning AI. An expansion for Japanese expatriates in the US is also in preparation (developing global AI talent)." } },
+  { num:"03",
+    ja:{ title:"世界一周大学", role:"プロデューサー", line:"学生が自分のコンパスを見つける場所を、つくる。",
+         detail:"プロデューサーとして、JICAと連携したセッション（2027年2月・JICA本部）の企画、参加者募集やマネタイズの仕組みづくりを担当。" },
+    en:{ title:"Sekai Isshu Daigaku", role:"Producer", line:"Creating a place where students find their own compass.",
+         detail:"As a producer, I plan sessions in collaboration with JICA (February 2027, at JICA headquarters), and work on recruiting participants and building the monetization model." } },
+  { num:"04",
+    ja:{ title:"大富豪の付き人", role:"付き人", line:"大富豪の付き人として、経営者のそばで学ぶ。",
+         detail:"大富豪の付き人として、日常業務から経営判断の現場までを間近で支える。心の豊かさと細部へのこだわりを、経営者としての自分の型にしている。" },
+    en:{ title:"Attendant to a Billionaire", role:"Attendant", line:"Learning at the side of a business leader, as his attendant.",
+         detail:"As the attendant to a billionaire, I support him up close — from daily operations to the scenes where business decisions are made. His richness of heart and attention to detail are shaping my own style as a business owner." } },
+  { num:"05",
+    ja:{ title:"モリアゲJAPAN", role:"共同主催", line:"若い力で、この日本を盛り上げる。",
+         detail:"鈴木孝輔と共同主催するイベントシリーズ。第1回は2026年11月に開催し約40名が参加。第2回は2027年1月、中川いち朗をゲストに「人生のビジョンを描く新年のスタートダッシュ」を開催予定（会場100名＋オンライン100名規模）。" },
+    en:{ title:"Moriage JAPAN", role:"Co-organizer", line:"Energizing Japan with the power of youth.",
+         detail:"An event series co-hosted with Kosuke Suzuki. Vol. 1 was held in November 2026 with about 40 attendees. Vol. 2 is planned for January 2027, with Ichiro Nakagawa as guest, on the theme “A New Year Start Dash: Drawing Your Life Vision” (100 people in person plus 100 online)." } },
+  { num:"06",
+    ja:{ title:"アメリカ日系企業インタビュー企画", role:"共同企画", line:"米国進出する日本企業の挑戦を、メディアにする。",
+         detail:"アメリカに進出する日系企業へのインタビューを軸にしたメディア事業を共同で推進。2027年2〜3月に西海岸で現地取材を予定。「日本を世界へ」の取り組みの一環。" },
+    en:{ title:"Interview Project: Japanese Companies in the US", role:"Co-planner", line:"Turning the challenges of Japanese companies expanding into the US into media.",
+         detail:"A media project built around interviews with Japanese companies expanding into the United States, run together with partners. Field interviews on the US West Coast are planned for February–March 2027. Part of the “Bringing Japan to the World” initiative." } },
+  { num:"07",
+    ja:{ title:"レンタルスペース運営（武蔵浦和）", role:"運営", line:"人が集まる「場」を、自分の手でつくる。",
+         detail:"武蔵浦和でレンタルスペースを運営。ほぼ毎週、交流会を主催し、学生から社会人まで、いつも個性的なメンバーが集まってくれる。一緒に料理を作る回など、ゆるやかにつながれる場づくりをしている。" },
+    en:{ title:"Rental Space in Musashi-Urawa", role:"Operator", line:"Building, with my own hands, a place where people gather.",
+         detail:"I run a rental space in Musashi-Urawa. Almost every week I host an exchange meeting there, where a unique mix of people — from students to working adults — always gathers. Some sessions are for cooking together; it is a relaxed place to connect." } },
+  { num:"08",
+    ja:{ title:"デジタル名刺", role:"事業", line:"名刺を、デジタルでもっと便利に。",
+         detail:"紙の名刺の代わりに、スマートフォンでプロフィールやSNSをそのまま渡せるデジタル名刺の事業。初対面の出会いを、その場でつながりに変える。" },
+    en:{ title:"Digital Business Cards", role:"Business", line:"Making business cards more useful, digitally.",
+         detail:"A digital business card service that lets you hand over your profile and social links with a smartphone, instead of a paper card — turning a first meeting into a connection on the spot." } }
+];
+
+/* ---------- Blog データ（投稿を追加するときはこの配列に足すだけ） ---------- */
+const POSTS = [
+  { date:"2026-11-30",
+    ja:{ title:"習慣が続く理由は、「教えること」だと思う",
+         excerpt:"ぼくの習慣がようやく続くようになった理由は、教えることと、黙々と書く時間にあると思っています。",
+         body:[
+           "習慣が続かない、という悩みは、ぼく自身ずっと抱えてきました。",
+           "それが最近、ようやく続くようになってきました。理由を考えてみると、大きかったのは「教えること」です。人に教える立場になると、自分がまず実践していないと教えられません。教えることが、続ける理由になりました。",
+           "もう一つは、黙々と書く時間を決めていることです。毎日決まった時間に座って、その日のことを書く。書く時間があるから、一日を振り返る習慣も自然と続きます。",
+           "習慣は、気合いで続けるものではなく、仕組みで続くもの。この実感を、HabitAIで伝えていきたいと思っています。"
+         ] },
+    en:{ title:"Habits stick when you teach them",
+         excerpt:"I believe my habits finally started to stick because I teach them to others, and because I keep a set time for quiet writing.",
+         body:[
+           "Not being able to keep a habit was a struggle I had for a long time myself.",
+           "Recently, my habits have finally started to stick. When I think about why, the biggest reason is teaching. When you teach, you cannot teach what you do not practice yourself. Teaching became my reason to continue.",
+           "The other reason is that I set a fixed time for quiet writing. Every day, at the same time, I sit down and write about the day. Because that writing time exists, the habit of looking back on the day continues naturally.",
+           "Habits are not kept by willpower — they are kept by systems. This is what I want to share through HabitAI."
+         ] } },
+  { date:"2026-11-29",
+    ja:{ title:"長野で、懸け橋ブックのインタビューをしてきました",
+         excerpt:"長野の宿カフェ Hale Liko（ハレリコ）で、あゆかさんの人生を約3時間かけて聞いてきました。",
+         body:[
+           "11月29日、長野の宿カフェ Hale Liko（ハレリコ）を訪ねました。",
+           "運営するあゆかさんに、懸け橋ブックのインタビューをさせていただきました。時間は約3時間。生まれてから今までの歩みを、丁寧に聞かせてもらいました。",
+           "一人の人生を聞くというのは、その人の時間をお預かりすることだと思っています。声も、表情も、言葉の選び方も、その人だけのものです。",
+           "この一冊が、あゆかさんと、あゆかさんを大切に思う人たちにとっての「懸け橋」になるように。これから本づくりを進めていきます。"
+         ] },
+    en:{ title:"Interviewing for Kakehashi Book in Nagano",
+         excerpt:"At Hale Liko, a lodging cafe in Nagano, I spent about three hours listening to Ayuka's life story.",
+         body:[
+           "On November 29, I visited Hale Liko, a lodging cafe in Nagano.",
+           "I interviewed Ayuka, who runs the cafe, for Kakehashi Book. The interview lasted about three hours, and she carefully shared her journey from birth to today.",
+           "Listening to one person's life means being entrusted with their time. Their voice, their expressions, their choice of words — all of it belongs to that person alone.",
+           "So that this book becomes a “bridge” for Ayuka and the people who care about her, I will now move into making the book."
+         ] } },
+  { date:"2026-11-16",
+    ja:{ title:"モリアゲJAPAN第1回を開催しました",
+         excerpt:"鈴木孝輔さんと共同主催したイベントシリーズ「モリアゲJAPAN」の第1回を開催しました。",
+         body:[
+           "11月16日、鈴木孝輔さんと共同主催するイベントシリーズ「モリアゲJAPAN」の第1回を開催しました。",
+           "ゲストは白旗和朗さんと石坂誠さん。約40名の方にご参加いただきました。",
+           "準備の途中では会場のトラブルもありましたが、孝輔さんの冷静な対応に助けられ、無事に終えることができました。一緒に事業をしたいと思える人と組めていることのありがたさを、改めて感じました。",
+           "改めて感じたのは、出会いが人生の選択肢を増やす、ということです。来てくれた一人ひとりの出会いが、次の一歩につながっていく。そんな場を、これからもつくり続けます。",
+           "第2回は2027年1月、中川いち朗さんをゲストにお迎えして開催予定です。"
+         ] },
+    en:{ title:"We held Moriage JAPAN Vol. 1",
+         excerpt:"I co-hosted the first Moriage JAPAN, an event series run together with Kosuke Suzuki.",
+         body:[
+           "On November 16, I held the first Moriage JAPAN, an event series I co-host with Kosuke Suzuki.",
+           "Our guests were Kazuro Shirahata and Makoto Ishizaka, and about 40 people joined us.",
+           "There was a venue problem during preparation, but Kosuke's calm response saved the day, and we finished safely. It reminded me how grateful I am to work with someone I truly want to build a business with.",
+           "What I felt again is that every meeting widens the choices in your life. Each encounter leads to someone's next step. I will keep creating places like this.",
+           "Vol. 2 is planned for January 2027, with Ichiro Nakagawa as our guest."
+         ] } }
+];
+
+/* ---------- 言語切り替え ---------- */
+let lang = "ja";
+let openPost = -1;
+
+function renderWorks(){
+  const list = document.getElementById("workList");
+  list.innerHTML = WORKS.map((w,i)=>{
+    const d = w[lang];
+    return `<button class="work-item" type="button" data-work="${i}">
+      <span class="work-num">${w.num}</span>
+      <span class="work-main">
+        <span class="work-title">${d.title}</span>
+        <span class="work-role">　${d.role}</span><br>
+        <span class="work-line">${d.line}</span>
+      </span>
+      <span class="work-arrow">→</span>
+    </button>`;
+  }).join("");
+  list.querySelectorAll(".work-item").forEach(btn=>{
+    btn.addEventListener("click", ()=> openModal(parseInt(btn.dataset.work,10)));
+  });
+}
+
+function renderBlog(){
+  const grid = document.getElementById("blogGrid");
+  grid.innerHTML = POSTS.map((p,i)=>{
+    const d = p[lang];
+    const open = (i === openPost);
+    return `<article class="post-card">
+      <div class="post-date">${p.date}</div>
+      <h3 class="post-title">${d.title}</h3>
+      <p class="post-excerpt">${d.excerpt}</p>
+      <div class="post-body ${open ? "open" : ""}">${d.body.map(par=>`<p>${par}</p>`).join("")}</div>
+      <button class="post-more" type="button" data-post="${i}">${open ? I18N[lang].read_less : I18N[lang].read_more}</button>
+    </article>`;
+  }).join("");
+  grid.querySelectorAll(".post-more").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const i = parseInt(btn.dataset.post,10);
+      openPost = (openPost === i) ? -1 : i;
+      renderBlog();
+    });
+  });
+}
+
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = (l === "ja") ? "ja" : "en";
+  document.getElementById("btn-ja").classList.toggle("active", l === "ja");
+  document.getElementById("btn-en").classList.toggle("active", l === "en");
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const key = el.getAttribute("data-i18n");
+    if (I18N[l][key] !== undefined) el.innerHTML = I18N[l][key];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{
+    const key = el.getAttribute("data-i18n-html");
+    if (I18N[l][key] !== undefined) el.innerHTML = I18N[l][key];
+  });
+  renderWorks();
+  renderBlog();
+}
+document.getElementById("btn-ja").addEventListener("click", ()=> setLang("ja"));
+document.getElementById("btn-en").addEventListener("click", ()=> setLang("en"));
+
+/* ---------- Works モーダル ---------- */
+const backdrop = document.getElementById("modalBackdrop");
+function openModal(i){
+  const w = WORKS[i], d = w[lang];
+  document.getElementById("modalNum").textContent = "Works " + w.num;
+  document.getElementById("modalTitle").textContent = d.title;
+  document.getElementById("modalRole").textContent = d.role;
+  document.getElementById("modalLine").textContent = d.line;
+  document.getElementById("modalDetail").textContent = d.detail;
+  backdrop.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeModal(){
+  backdrop.classList.remove("open");
+  document.body.style.overflow = "";
+}
+document.getElementById("modalClose").addEventListener("click", closeModal);
+backdrop.addEventListener("click", e=>{ if (e.target === backdrop) closeModal(); });
+document.addEventListener("keydown", e=>{ if (e.key === "Escape") closeModal(); });
+
+/* ---------- SNSリンクを反映 ---------- */
+["ctaLinkedin","footLinkedin"].forEach(id=> document.getElementById(id).href = SNS.linkedin);
+["ctaInstagram","footInstagram"].forEach(id=> document.getElementById(id).href = SNS.instagram);
+["ctaEmail","footEmail"].forEach(id=> document.getElementById(id).href = "mailto:" + SNS.email);
+
+/* ---------- スクロール演出（フェードアップ＋進捗バー） ---------- */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+},{ threshold: 0.12 });
+document.querySelectorAll(".fade").forEach(el=> io.observe(el));
+
+window.addEventListener("scroll", ()=>{
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  document.getElementById("progress").style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+}, { passive:true });
+
+/* 初期描画（デフォルトは日本語） */
+setLang("ja");
+</script>
+</body>
+</html>
