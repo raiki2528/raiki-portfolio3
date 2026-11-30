@@ -154,11 +154,11 @@
   .work-role{font-size:13px;color:var(--muted);font-weight:700}
   .work-line{color:var(--sub);font-size:14.5px}
   .work-arrow{font-size:20px;color:var(--blue);font-weight:900}
-  .photo-slot{
-    margin-top:34px;border:2px dashed #c3d4f7;border-radius:var(--radius);background:var(--bg-pale);
-    padding:44px 24px;text-align:center;color:var(--muted);font-weight:700;font-size:14.5px;
-  }
-  .photo-slot .ph-icon{font-size:30px;display:block;margin-bottom:8px}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:36px}
+  .gallery figure{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:#fff;margin:0}
+  .gallery img{width:100%;height:190px;object-fit:cover;display:block}
+  .gallery figcaption{font-size:12.5px;color:var(--sub);padding:9px 12px;font-weight:700}
+  .modal .m-img{width:100%;border-radius:14px;margin-bottom:16px;display:none;max-height:300px;object-fit:cover}
 
   /* modal */
   .modal-backdrop{
@@ -419,9 +419,13 @@
     <h2 class="fade" data-i18n-html="works_h2">いま、<span class="blue">取り組んでいる</span>こと。</h2>
     <p class="lead fade" data-i18n="works_lead">各項目をクリックすると、詳しい内容が開きます。</p>
     <div class="work-list fade" id="workList"></div>
-    <div class="photo-slot fade">
-      <span class="ph-icon">📷</span>
-      <span data-i18n="photo_slot">写真準備中 — 武蔵浦和のレンタルスペースと、毎週の交流会の様子を掲載予定です</span>
+    <div class="gallery fade">
+      <figure><img src="moriage1.jpg" alt="Moriage JAPAN"><figcaption data-i18n="g1">モリアゲJAPAN 第1回開催の様子（2026.11.16）</figcaption></figure>
+      <figure><img src="linkedin-talk.jpg" alt="LinkedIn office talk"><figcaption data-i18n="g3">LinkedInオフィスにて、世界一周大学向けの講演会を主催</figcaption></figure>
+      <figure><img src="linkedin-group.jpg" alt="LinkedIn office meetup"><figcaption data-i18n="g4">LinkedInオフィスでの講演会の参加者と</figcaption></figure>
+      <figure><img src="lscw.jpg" alt="LinkedIn Student Career Week"><figcaption data-i18n="g2">世界一周大学がLinkedIn Student Career Week（LSCW）に出展</figcaption></figure>
+      <figure><img src="friends.jpg" alt="With a friend"><figcaption data-i18n="g5">モリアゲJAPANを一緒に立ち上げた鈴木孝輔さんと</figcaption></figure>
+      <figure><img src="evening.jpg" alt="Evening event"><figcaption data-i18n="g7">中川いち朗さんと</figcaption></figure>
     </div>
   </div>
 </section>
@@ -480,7 +484,7 @@
     <div class="sec-label fade">Profile</div>
     <h2 class="fade" data-i18n-html="profile_h2">プロフィール。</h2>
     <div class="profile-box fade">
-      <img src="profile.jpg" alt="Raiki Yamamoto">
+      <img src="talk.jpg" alt="Raiki Yamamoto">
       <div>
         <div class="pf-name"><span style="font-style:normal;color:var(--ink);margin:0" data-i18n="pf_name">山元 来輝</span><span>Raiki Yamamoto</span></div>
         <ul>
@@ -535,6 +539,7 @@
 <div class="modal-backdrop" id="modalBackdrop">
   <div class="modal" role="dialog" aria-modal="true">
     <button class="modal-close" id="modalClose" type="button" aria-label="Close">✕</button>
+    <img class="m-img" id="modalImg" alt="">
     <div class="m-num" id="modalNum"></div>
     <h3 id="modalTitle"></h3>
     <div class="m-role" id="modalRole"></div>
@@ -589,12 +594,12 @@ const I18N = {
     w2_t: "グローバルAI人材の教育",
     w2_p: "グローバル人材を「グローバルAI人材」に変えるための教育を行っている。HabitAIでは、アメリカ在住の日本語が話せる人向けの展開を準備中（対象は留学生、駐在員、グリーンカード保持者など）。",
     w3_t: "最初の一歩",
-    w3_p: "<a href="https://rew-millenium.com/" target="_blank" rel="noopener">ReW株式会社</a>の木材加工技術のアメリカ展開を手がけるため、地道に準備を進めている。",
+    w3_p: "<a href='https://rew-millenium.com/' target='_blank' rel='noopener'>ReW株式会社</a>の木材加工技術のアメリカ展開を手がけるため、地道に準備を進めている。",
     w4_t: "目指す姿",
     w4_p: "技術に限らず、IPや食など「日本のいいもの」を、人材・情報・コネクションという側面から世界へ広める支援ができるようになる。",
     works_h2: 'いま、<span class="blue">取り組んでいる</span>こと。',
     works_lead: "各項目をクリックすると、詳しい内容が開きます。",
-    photo_slot: "写真準備中 — 武蔵浦和のレンタルスペースと、毎週の交流会の様子を掲載予定です",
+    g1: "モリアゲJAPAN 第1回開催の様子（2026.11.16）", g2: "世界一周大学がLinkedIn Student Career Week（LSCW）に出展", g3: "LinkedInオフィスにて、世界一周大学向けの講演会を主催", g4: "LinkedInオフィスでの講演会の参加者と", g5: "モリアゲJAPANを一緒に立ち上げた鈴木孝輔さんと", g7: "中川いち朗さんと",
     lec_h2: '講演・登壇・<span class="blue">主催</span>実績。',
     lec1: "SPIKES（東京イノベーションベース）にて、有路翔太（bioshok）と「AIは人類を滅ぼすのか」をテーマに対談登壇",
     lec2: "モリアゲJAPAN 第1回 主催（約40名）",
@@ -657,12 +662,12 @@ const I18N = {
     w2_t: "Educating global AI talent",
     w2_p: "Education that turns global talent into “global AI talent.” Through HabitAI, programs for Japanese speakers living in the US — international students, expatriates, green-card holders, and others — are in preparation.",
     w3_t: "The first step",
-    w3_p: "Steadily preparing to bring <a href="https://rew-millenium.com/" target="_blank" rel="noopener">ReW Inc.</a>'s wood-processing technology to the US market.",
+    w3_p: "Steadily preparing to bring <a href='https://rew-millenium.com/' target='_blank' rel='noopener'>ReW Inc.</a>'s wood-processing technology to the US market.",
     w4_t: "The goal",
     w4_p: "To become someone who can help spread the good things of Japan — not only technology, but also IP and food — to the world, through people, information, and connections.",
     works_h2: 'What I am <span class="blue">working on</span> now.',
     works_lead: "Click any item to see the details.",
-    photo_slot: "Photos coming soon — scenes from the Musashi-Urawa rental space and the weekly exchange meetings will be posted here.",
+    g1: "Moriage JAPAN Vol. 1 in session (Nov 16, 2026)", g2: "Sekai Isshu Daigaku exhibiting at LinkedIn Student Career Week (LSCW)", g3: "Hosting a seminar for Sekai Isshu Daigaku at the LinkedIn office", g4: "With participants at the LinkedIn office seminar", g5: "With Kosuke Suzuki, co-founder of Moriage JAPAN", g7: "With Ichiro Nakagawa",
     lec_h2: 'Talks, appearances, and events <span class="blue">hosted</span>.',
     lec1: "Panel talk at SPIKES (Tokyo Innovation Base) with Shota Ariji (bioshok) on the theme “Will AI destroy humanity?”",
     lec2: "Hosted Moriage JAPAN Vol. 1 (about 40 attendees)",
@@ -714,7 +719,7 @@ const WORKS = [
          detail:"AIの使い方だけでなく、習慣・考え方・マインドセットまでを育てる伴走プログラム。AIを学び続けられる環境と、続く仕組みを届けている。アメリカ在住の日本語が話せる人向けの展開も準備中（対象は留学生、駐在員、グリーンカード保持者など）。" },
     en:{ title:"HabitAI", role:"Founder & Representative", line:"Teaching AI, habits, and mindset.",
          detail:"A coaching program that builds not only AI skills, but also habits, ways of thinking, and mindset. It offers an environment and a system that help people keep learning AI. An expansion for Japanese speakers living in the US — international students, expatriates, green-card holders, and others — is also in preparation." } },
-  { num:"03",
+  { num:"03", img:"lscw.jpg",
     ja:{ title:"世界一周大学", role:"プロデューサー", line:"学生が自分のコンパスを見つける場所を、つくる。",
          detail:"プロデューサーとして、JICAと連携したセッション（2027年2月・JICA本部）の企画、参加者募集やマネタイズの仕組みづくりを担当。",
          links:[
@@ -736,7 +741,7 @@ const WORKS = [
          detail:"大富豪の付き人として、日常業務から経営判断の現場までを間近で支える。心の豊かさと細部へのこだわりを、経営者としての自分の型にしている。" },
     en:{ title:"Attendant to a Billionaire", role:"Attendant", line:"Learning at the side of a business leader, as his attendant.",
          detail:"As the attendant to a billionaire, I support him up close — from daily operations to the scenes where business decisions are made. His richness of heart and attention to detail are shaping my own style as a business owner." } },
-  { num:"05",
+  { num:"05", img:"moriage1.jpg",
     ja:{ title:"モリアゲJAPAN", role:"共同主催", line:"若い力で、この日本を盛り上げる。",
          detail:"鈴木孝輔と共同主催するイベントシリーズ。第1回は2026年11月に開催し約40名が参加。第2回は2027年1月下旬を目処に、中川いち朗様をゲストに「人生のビジョンを描く新年のスタートダッシュ」を開催予定（会場100名＋オンライン100名規模）。" },
     en:{ title:"Moriage JAPAN", role:"Co-organizer", line:"Energizing Japan with the power of youth.",
@@ -751,7 +756,7 @@ const WORKS = [
          detail:"武蔵浦和でレンタルスペースを運営。ほぼ毎週、交流会を主催し、学生から社会人まで、いつも個性的なメンバーが集まってくれる。一緒に料理を作る回など、ゆるやかにつながれる場づくりをしている。" },
     en:{ title:"Rental Space in Musashi-Urawa", role:"Operator", line:"Building, with my own hands, a place where people gather.",
          detail:"I run a rental space in Musashi-Urawa. Almost every week I host an exchange meeting there, where a unique mix of people — from students to working adults — always gathers. Some sessions are for cooking together; it is a relaxed place to connect." } },
-  { num:"08",
+  { num:"08", img:"evening.jpg",
     ja:{ title:"志の探求（中川志学塾）", role:"学び・実践", line:"Whyを探求し、自分の志と価値観を磨く。",
          detail:"中川いち朗さんが主宰する中川志学塾での学び。夢はWhat、志はWhy——自分のWhyを探求し、志を見つけること、そして価値観を追求し続けることに取り組んでいる。ここで言語化した2036年のDream Statementが、今のすべての活動の軸になっている。",
          links:[
@@ -894,6 +899,8 @@ function openModal(i){
   document.getElementById("modalRole").textContent = d.role;
   document.getElementById("modalLine").textContent = d.line;
   document.getElementById("modalDetail").textContent = d.detail;
+  const mImg = document.getElementById("modalImg");
+  if (w.img){ mImg.src = w.img; mImg.style.display = "block"; } else { mImg.style.display = "none"; mImg.removeAttribute("src"); }
   const linksEl = document.getElementById("modalLinks");
   linksEl.innerHTML = "";
   (d.links || []).forEach(function(l){
