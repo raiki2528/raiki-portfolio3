@@ -136,6 +136,7 @@
   @media(max-width:860px){ .world-items{grid-template-columns:1fr} }
   .world-item{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
   .world-item h3{font-size:16.5px;font-weight:900;margin-bottom:8px}
+  .world-item a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
   .world-item p{color:var(--sub);font-size:15px}
 
   /* works */
@@ -400,7 +401,7 @@
       </div>
       <div class="world-item fade">
         <h3 data-i18n="w3_t">最初の一歩</h3>
-        <p data-i18n="w3_p">ReW株式会社の木材加工技術のアメリカ展開を手がけるため、地道に準備を進めている。</p>
+        <p data-i18n="w3_p"><a href="https://rew-millenium.com/" target="_blank" rel="noopener">ReW株式会社</a>の木材加工技術のアメリカ展開を手がけるため、地道に準備を進めている。</p>
       </div>
       <div class="world-item fade">
         <h3 data-i18n="w4_t">目指す姿</h3>
@@ -588,7 +589,7 @@ const I18N = {
     w2_t: "グローバルAI人材の教育",
     w2_p: "グローバル人材を「グローバルAI人材」に変えるための教育を行っている。HabitAIでは、アメリカ在住の日本語が話せる人向けの展開を準備中（対象は留学生、駐在員、グリーンカード保持者など）。",
     w3_t: "最初の一歩",
-    w3_p: "ReW株式会社の木材加工技術のアメリカ展開を手がけるため、地道に準備を進めている。",
+    w3_p: "<a href="https://rew-millenium.com/" target="_blank" rel="noopener">ReW株式会社</a>の木材加工技術のアメリカ展開を手がけるため、地道に準備を進めている。",
     w4_t: "目指す姿",
     w4_p: "技術に限らず、IPや食など「日本のいいもの」を、人材・情報・コネクションという側面から世界へ広める支援ができるようになる。",
     works_h2: 'いま、<span class="blue">取り組んでいる</span>こと。',
@@ -656,7 +657,7 @@ const I18N = {
     w2_t: "Educating global AI talent",
     w2_p: "Education that turns global talent into “global AI talent.” Through HabitAI, programs for Japanese speakers living in the US — international students, expatriates, green-card holders, and others — are in preparation.",
     w3_t: "The first step",
-    w3_p: "Steadily preparing to bring ReW Inc.'s wood-processing technology to the US market.",
+    w3_p: "Steadily preparing to bring <a href="https://rew-millenium.com/" target="_blank" rel="noopener">ReW Inc.</a>'s wood-processing technology to the US market.",
     w4_t: "The goal",
     w4_p: "To become someone who can help spread the good things of Japan — not only technology, but also IP and food — to the world, through people, information, and connections.",
     works_h2: 'What I am <span class="blue">working on</span> now.',
@@ -699,9 +700,15 @@ const I18N = {
 const WORKS = [
   { num:"01",
     ja:{ title:"懸け橋ブック", role:"代表・創業", line:"一人の人生を、20ページの本にする。",
-         detail:"一人の人生を丁寧に聞き取り、20ページのマガジン形式の本に仕上げる「自分史」制作事業。戦争の記憶を次世代へ残したいという思いが原点の一つ。メンバー14人のチームで運営し、一人ひとりの声・表情・記憶を未来へつなぐ。現在は本格始動に向けた準備中。" },
+         detail:"一人の人生を丁寧に聞き取り、20ページのマガジン形式の本に仕上げる「自分史」制作事業。戦争の記憶を次世代へ残したいという思いが原点の一つ。メンバー14人のチームで運営し、一人ひとりの声・表情・記憶を未来へつなぐ。現在は本格始動に向けた準備中。",
+         links:[
+           { label:"公式サイト", url:"https://kakehashi-book.vercel.app/" }
+         ] },
     en:{ title:"Kakehashi Book", role:"Founder & Representative", line:"Turning one person's life into a 20-page book.",
-         detail:"A service that carefully interviews one person about their life and turns it into a 20-page magazine-style book — a personal history. One of its roots is the wish to pass down memories of war to the next generation. Run by a team of 14 members, it carries each person's voice, expressions, and memories into the future. Currently in preparation for a full launch." } },
+         detail:"A service that carefully interviews one person about their life and turns it into a 20-page magazine-style book — a personal history. One of its roots is the wish to pass down memories of war to the next generation. Run by a team of 14 members, it carries each person's voice, expressions, and memories into the future. Currently in preparation for a full launch.",
+         links:[
+           { label:"Official Website", url:"https://kakehashi-book.vercel.app/" }
+         ] } },
   { num:"02",
     ja:{ title:"HabitAI", role:"代表・創業", line:"AIと、習慣と、マインドセットを教える。",
          detail:"AIの使い方だけでなく、習慣・考え方・マインドセットまでを育てる伴走プログラム。AIを学び続けられる環境と、続く仕組みを届けている。アメリカ在住の日本語が話せる人向けの展開も準備中（対象は留学生、駐在員、グリーンカード保持者など）。" },
@@ -746,9 +753,15 @@ const WORKS = [
          detail:"I run a rental space in Musashi-Urawa. Almost every week I host an exchange meeting there, where a unique mix of people — from students to working adults — always gathers. Some sessions are for cooking together; it is a relaxed place to connect." } },
   { num:"08",
     ja:{ title:"志の探求（中川志学塾）", role:"学び・実践", line:"Whyを探求し、自分の志と価値観を磨く。",
-         detail:"中川いち朗さんが主宰する中川志学塾での学び。夢はWhat、志はWhy——自分のWhyを探求し、志を見つけること、そして価値観を追求し続けることに取り組んでいる。ここで言語化した2036年のDream Statementが、今のすべての活動の軸になっている。" },
+         detail:"中川いち朗さんが主宰する中川志学塾での学び。夢はWhat、志はWhy——自分のWhyを探求し、志を見つけること、そして価値観を追求し続けることに取り組んでいる。ここで言語化した2036年のDream Statementが、今のすべての活動の軸になっている。",
+         links:[
+           { label:"Aspiration Academy（志学塾）", url:"https://zero-one-japan.com/aspiration-academy/" }
+         ] },
     en:{ title:"Exploring My Why (Nakagawa Shigakujuku)", role:"Learning & Practice", line:"Exploring my Why — finding my purpose and refining my values.",
-         detail:"I study at Nakagawa Shigakujuku, led by Ichiro Nakagawa. A dream is the What; purpose — kokorozashi — is the Why. I work on exploring my own Why, finding my purpose, and continually examining my values. The 2036 Dream Statements I articulated there are now the axis of everything I do." } }
+         detail:"I study at Nakagawa Shigakujuku, led by Ichiro Nakagawa. A dream is the What; purpose — kokorozashi — is the Why. I work on exploring my own Why, finding my purpose, and continually examining my values. The 2036 Dream Statements I articulated there are now the axis of everything I do.",
+         links:[
+           { label:"Aspiration Academy (Shigakujuku)", url:"https://zero-one-japan.com/aspiration-academy/" }
+         ] } }
 ];
 
 /* ---------- Blog データ（投稿を追加するときはこの配列に足すだけ） ---------- */
