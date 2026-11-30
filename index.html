@@ -174,6 +174,9 @@
   .modal .m-role{color:var(--muted);font-weight:700;font-size:13.5px;margin-bottom:16px}
   .modal .m-line{font-weight:800;font-size:16.5px;margin-bottom:14px}
   .modal .m-detail{color:var(--sub);font-size:15.5px;white-space:pre-line}
+  .modal .m-links{margin-top:18px;display:flex;flex-direction:column;gap:8px}
+  .modal .m-links a{color:var(--blue);font-weight:700;font-size:14.5px;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:#fff}
+  .modal .m-links a:hover{border-color:var(--blue)}
   .modal-close{
     position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:none;
     background:var(--bg-soft);font-size:17px;cursor:pointer;font-weight:900;color:var(--ink);
@@ -512,6 +515,7 @@
     <div class="m-role" id="modalRole"></div>
     <div class="m-line" id="modalLine"></div>
     <div class="m-detail" id="modalDetail"></div>
+    <div class="m-links" id="modalLinks"></div>
   </div>
 </div>
 
@@ -677,9 +681,21 @@ const WORKS = [
          detail:"A coaching program that builds not only AI skills, but also habits, ways of thinking, and mindset. It offers an environment and a system that help people keep learning AI. An expansion for Japanese expatriates in the US is also in preparation (developing global AI talent)." } },
   { num:"03",
     ja:{ title:"世界一周大学", role:"プロデューサー", line:"学生が自分のコンパスを見つける場所を、つくる。",
-         detail:"プロデューサーとして、JICAと連携したセッション（2027年2月・JICA本部）の企画、参加者募集やマネタイズの仕組みづくりを担当。" },
+         detail:"プロデューサーとして、JICAと連携したセッション（2027年2月・JICA本部）の企画、参加者募集やマネタイズの仕組みづくりを担当。",
+         links:[
+           { label:"公式サイト", url:"https://sekadai.com/" },
+           { label:"公式Instagram", url:"https://www.instagram.com/sekadai0707" },
+           { label:"校長・中村雅人さんのInstagram", url:"https://www.instagram.com/masato_tabi" },
+           { label:"来年のウェイトリスト（申込フォーム）", url:"https://tally.so/r/RWWqpK" }
+         ] },
     en:{ title:"Sekai Isshu Daigaku", role:"Producer", line:"Creating a place where students find their own compass.",
-         detail:"As a producer, I plan sessions in collaboration with JICA (February 2027, at JICA headquarters), and work on recruiting participants and building the monetization model." } },
+         detail:"As a producer, I plan sessions in collaboration with JICA (February 2027, at JICA headquarters), and work on recruiting participants and building the monetization model.",
+         links:[
+           { label:"Official Website", url:"https://sekadai.com/" },
+           { label:"Official Instagram", url:"https://www.instagram.com/sekadai0707" },
+           { label:"Principal Masato Nakamura's Instagram", url:"https://www.instagram.com/masato_tabi" },
+           { label:"Next Year's Waitlist (Application Form)", url:"https://tally.so/r/RWWqpK" }
+         ] } },
   { num:"04",
     ja:{ title:"大富豪の付き人", role:"付き人", line:"大富豪の付き人として、経営者のそばで学ぶ。",
          detail:"大富豪の付き人として、日常業務から経営判断の現場までを間近で支える。心の豊かさと細部へのこだわりを、経営者としての自分の型にしている。" },
@@ -837,6 +853,14 @@ function openModal(i){
   document.getElementById("modalRole").textContent = d.role;
   document.getElementById("modalLine").textContent = d.line;
   document.getElementById("modalDetail").textContent = d.detail;
+  const linksEl = document.getElementById("modalLinks");
+  linksEl.innerHTML = "";
+  (d.links || []).forEach(function(l){
+    const a = document.createElement("a");
+    a.href = l.url; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = l.label + " ↗";
+    linksEl.appendChild(a);
+  });
   backdrop.classList.add("open");
   document.body.style.overflow = "hidden";
 }
