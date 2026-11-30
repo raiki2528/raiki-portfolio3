@@ -81,22 +81,22 @@
     padding:8px 18px;border-radius:999px;font-size:15px;box-shadow:0 4px 14px rgba(255,217,59,.45);
   }
   .hero-note{color:var(--muted);font-size:14px;margin-top:18px}
-  .hero-visual{position:relative;margin-top:56px;min-height:230px}
-  .profile-card{
-    width:230px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
-    padding:18px;text-align:center;margin:0 auto;
+  .hero-visual{margin-top:52px}
+  .hero-photo{
+    position:relative;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px rgba(15,42,90,.22);
+    max-width:920px;margin:0 auto;
   }
-  .profile-card img{width:150px;height:150px;object-fit:cover;border-radius:50%;margin:0 auto 12px}
-  .profile-card .pname{font-weight:900;font-size:16px}
-  .profile-card .prole{font-size:12.5px;color:var(--muted);line-height:1.6}
-  .float-card{
-    position:absolute;background:var(--card);border-radius:16px;box-shadow:var(--shadow);
-    padding:14px 20px;font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:10px;
+  .hero-photo img{width:100%;height:min(62vh,560px);object-fit:cover;object-position:center 30%;display:block}
+  .hero-photo::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(200deg,rgba(10,25,60,0) 55%,rgba(10,25,60,.55) 100%);
   }
-  .float-card .dot{width:10px;height:10px;border-radius:50%;background:var(--grad);flex-shrink:0}
-  .fc1{top:6px;left:4%}
-  .fc2{bottom:16px;right:4%}
-  @media(max-width:760px){ .float-card{position:static;margin:14px auto 0;width:fit-content} .hero-visual{min-height:0} }
+  .hero-photo .hp-plate{
+    position:absolute;left:28px;bottom:24px;z-index:2;color:#fff;text-align:left;
+  }
+  .hero-photo .hp-name{font-weight:900;font-size:clamp(22px,3.4vw,32px);letter-spacing:.02em;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+  .hero-photo .hp-role{font-size:clamp(12.5px,1.8vw,15px);font-weight:700;opacity:.92;margin-top:4px;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+  @media(max-width:760px){ .hero-photo img{height:52vh} .hero-photo .hp-plate{left:18px;bottom:16px} }
 
   /* stats */
   .stats{background:var(--bg)}
@@ -288,13 +288,13 @@
     <p class="hero-note fade" data-i18n="hero_note">現在地は東京。日本全国、世界各国を飛び回っています。</p>
 
     <div class="hero-visual fade">
-      <div class="float-card fc1"><span class="dot"></span><span data-i18n="fc1">モリアゲJAPAN 主催</span></div>
-      <div class="profile-card">
+      <div class="hero-photo">
         <img src="profile.jpg" alt="Raiki Yamamoto">
-        <div class="pname" data-i18n="pname">山元 来輝</div>
-        <div class="prole" data-i18n="prole">懸け橋ブック代表／HabitAI代表<br>世界一周大学プロデューサー</div>
+        <div class="hp-plate">
+          <div class="hp-name" data-i18n="pname">山元 来輝</div>
+          <div class="hp-role" data-i18n="prole">懸け橋ブック代表／HabitAI代表／世界一周大学プロデューサー</div>
+        </div>
       </div>
-      <div class="float-card fc2"><span class="dot"></span><span data-i18n="fc2">2036年の夢を持つ</span></div>
     </div>
   </div>
 </section>
@@ -324,8 +324,8 @@
       </div>
       <div class="axis-card fade">
         <div class="axis-en">AI</div>
-        <h3 data-i18n="ax2_t">人工知能</h3>
-        <p data-i18n="ax2_p">AIを味方につける仕組みづくり。テクノロジーを、一部の人だけの力にしない。</p>
+        <h3 data-i18n="ax2_t">第二の脳</h3>
+        <p data-i18n="ax2_p">AIは、自分の頭の外にある「第二の脳」。小手先のツール探しや比較よりも、AIの倫理や未来について考えるのが好きです。考える基本は、紙とペン。</p>
       </div>
       <div class="axis-card fade">
         <div class="axis-en">Travel</div>
@@ -546,7 +546,7 @@ const I18N = {
     stat_sub: "活動の中心はLinkedIn。日々の学びと実践を発信しています。",
     about_h2: '出会いが、人生の<span class="blue">選択肢</span>を増やす。',
     ax1_t: "つながり", ax1_p: "出会いが人生の選択肢を増やす。人との出会いの一つひとつが、すべての事業の原点です。",
-    ax2_t: "人工知能", ax2_p: "AIを味方につける仕組みづくり。テクノロジーを、一部の人だけの力にしない。",
+    ax2_t: "第二の脳", ax2_p: "AIは、自分の頭の外にある「第二の脳」。小手先のツール探しや比較よりも、AIの倫理や未来について考えるのが好きです。考える基本は、紙とペン。",
     ax3_t: "旅", ax3_p: "日本中、世界中を動き回りながら働く。移動しながら学び、現場で確かめる。動き回ることそのものが、視野を広げてくれる。",
     vision_h2: '2036年、ぼくはこう<span class="blue">生きている</span>。',
     vision_lead: "中川志学塾で手書きした、ぼくの「夢宣言（Dream Statement）」です。",
@@ -612,7 +612,7 @@ const I18N = {
     stat_sub: "LinkedIn is the center of my activity — I share what I learn and practice every day.",
     about_h2: 'Every meeting widens your <span class="blue">choices</span> in life.',
     ax1_t: "Connection", ax1_p: "Every meeting widens the choices in your life. Each encounter with another person is the starting point of everything I do.",
-    ax2_t: "Artificial Intelligence", ax2_p: "Building systems that put AI on your side. Technology should never be a power reserved for a few.",
+    ax2_t: "A Second Brain", ax2_p: "AI is a “second brain” outside my own head. Rather than hunting for and comparing the latest tools, I love thinking about AI ethics and the future of AI. And my basic tools for thinking are still paper and pen.",
     ax3_t: "Travel", ax3_p: "Working while moving around Japan and the world. Learning as I move, checking things on the ground. Moving itself widens my view.",
     vision_h2: 'In 2036, this is how I am <span class="blue">living</span>.',
     vision_lead: "My Dream Statements, handwritten at the Nakagawa Shigakujuku seminar.",
