@@ -131,6 +131,19 @@
   @media (prefers-reduced-motion: reduce){
     .marquee-track,.hero::before,.hero::after,.hero-name .grad{animation:none}
   }
+  /* scroll motion v2 */
+  .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:400}
+  .fade{transform:translateY(30px);transition:opacity .9s cubic-bezier(.22,.61,.21,1),transform .9s cubic-bezier(.22,.61,.21,1)}
+  .fade-left{opacity:0;transform:translateX(-38px);transition:opacity .9s cubic-bezier(.22,.61,.21,1),transform .9s cubic-bezier(.22,.61,.21,1)}
+  .fade-right{opacity:0;transform:translateX(38px);transition:opacity .9s cubic-bezier(.22,.61,.21,1),transform .9s cubic-bezier(.22,.61,.21,1)}
+  .zoom{opacity:0;transform:scale(.94);transition:opacity .9s cubic-bezier(.22,.61,.21,1),transform .9s cubic-bezier(.22,.61,.21,1)}
+  .fade-left.in,.fade-right.in,.zoom.in{opacity:1;transform:none}
+  .work-item{animation:riseIn .6s cubic-bezier(.22,.61,.21,1) both}
+  .work-list .work-item:nth-child(2){animation-delay:.05s}.work-list .work-item:nth-child(3){animation-delay:.1s}.work-list .work-item:nth-child(4){animation-delay:.15s}.work-list .work-item:nth-child(5){animation-delay:.2s}.work-list .work-item:nth-child(6){animation-delay:.25s}.work-list .work-item:nth-child(7){animation-delay:.3s}.work-list .work-item:nth-child(8){animation-delay:.35s}
+  .blog-card{animation:riseIn .6s cubic-bezier(.22,.61,.21,1) both}
+  .blog-grid .blog-card:nth-child(2){animation-delay:.08s}.blog-grid .blog-card:nth-child(3){animation-delay:.16s}
+  @keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .hero-photo{transform-style:preserve-3d;will-change:transform}
 
   /* stats */
   .stats{background:var(--bg)}
@@ -303,6 +316,7 @@
 <body>
 <div id="progress"></div>
 
+<div class="scroll-progress" id="scrollProgress"></div>
 <header>
   <div class="header-in">
     <a class="logo" href="#top">RAIKI <span>YAMAMOTO</span></a>
@@ -1006,6 +1020,26 @@ setLang("ja");
     heroImg.style.transform = "scale(1.08)";
     let ticking=false;
     window.addEventListener("scroll",()=>{ if(ticking) return; ticking=true; requestAnimationFrame(()=>{ const y=window.scrollY; if(y<900){ heroImg.style.transform = `translateY(${y*0.05}px) scale(1.08)`; } ticking=false; }); },{passive:true});
+  }
+
+  /* scroll motion v2 */
+  document.querySelectorAll(".tl-item").forEach((el,i)=>{ el.classList.remove("fade"); el.classList.add(i%2 ? "fade-right" : "fade-left"); });
+  document.querySelectorAll(".world-item,.axis-card,.dream-imgs img").forEach(el=>{ el.classList.remove("fade"); el.classList.add("zoom"); });
+  const io2 = new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io2.unobserve(e.target); } }); },{threshold:.12});
+  document.querySelectorAll(".fade-left,.fade-right,.zoom").forEach(el=>io2.observe(el));
+  const prog = document.getElementById("scrollProgress");
+  const wms = document.querySelectorAll(".watermark");
+  let tick2=false;
+  window.addEventListener("scroll",()=>{ if(tick2) return; tick2=true; requestAnimationFrame(()=>{
+    const h = document.documentElement; const max = h.scrollHeight - h.clientHeight;
+    if (prog && max>0) prog.style.width = (h.scrollTop/max*100)+"%";
+    wms.forEach(w=>{ const r = w.parentElement.getBoundingClientRect(); const pr = Math.min(1, Math.max(0,(window.innerHeight - r.top)/(window.innerHeight + r.height))); w.style.transform = `translateX(${(pr-.5)*46}px)`; });
+    tick2=false;
+  }); },{passive:true});
+  const hp = document.querySelector(".hero-photo");
+  if (hp && window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    hp.addEventListener("mousemove",e=>{ const r=hp.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5; const y=(e.clientY-r.top)/r.height-.5; hp.style.transform = `perspective(900px) rotateY(${x*5}deg) rotateX(${-y*5}deg)`; });
+    hp.addEventListener("mouseleave",()=>{ hp.style.transform=""; });
   }
 </script>
 </body>
