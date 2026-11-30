@@ -98,6 +98,40 @@
   .hero-photo .hp-role{font-size:clamp(12.5px,1.8vw,15px);font-weight:700;opacity:.92;margin-top:4px;text-shadow:0 1px 10px rgba(0,0,0,.35)}
   @media(max-width:760px){ .hero-photo img{height:52vh} .hero-photo .hp-plate{left:18px;bottom:16px} }
 
+  /* hero v2 + motion (Chaen-inspired) */
+  .hero{position:relative;overflow:hidden}
+  .hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none}
+  .hero::before{width:420px;height:420px;background:#bcd6ff;top:-120px;right:-80px;animation:blobFloat 11s ease-in-out infinite}
+  .hero::after{width:340px;height:340px;background:#ddd2ff;bottom:-140px;left:-100px;animation:blobFloat 13s ease-in-out infinite reverse}
+  @keyframes blobFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(-18px,26px)}}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;position:relative;z-index:1}
+  @media(max-width:900px){ .hero-grid{grid-template-columns:1fr;gap:36px} }
+  .hero-visual{margin-top:0}
+  .hero-photo img{height:520px;object-position:center 35%}
+  @media(max-width:900px){ .hero-photo img{height:48vh} }
+  .hp-chip{position:absolute;top:18px;right:18px;background:rgba(255,255,255,.94);border-radius:14px;padding:10px 16px 8px;box-shadow:0 10px 26px rgba(16,42,110,.18);z-index:3}
+  .hp-chip-num{font-weight:900;font-size:23px;color:var(--blue);line-height:1.05;display:block}
+  .hp-chip-label{font-size:11px;color:var(--sub);font-weight:700;letter-spacing:.06em}
+  .hero-name .grad{background-size:200% auto;animation:gradShift 5s ease infinite}
+  @keyframes gradShift{0%{background-position:0% center}50%{background-position:100% center}100%{background-position:0% center}}
+  .marquee{margin-top:70px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;overflow:hidden;padding:15px 0;position:relative;z-index:1}
+  .marquee-track{display:flex;width:max-content;animation:mqScroll 28s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .mq-item{font-weight:900;font-size:15px;letter-spacing:.16em;color:var(--ink);white-space:nowrap;padding-right:14px}
+  .mq-item b{color:var(--blue);padding-left:14px}
+  @keyframes mqScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .work-item{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+  .work-item:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(16,42,110,.13)}
+  .gallery figure img{transition:transform .6s ease}
+  .gallery figure:hover img{transform:scale(1.06)}
+  .axis-card,.world-item,.blog-card{transition:transform .3s ease,box-shadow .3s ease}
+  .axis-card:hover,.world-item:hover,.blog-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(16,42,110,.13)}
+  .btn{transition:transform .25s ease,box-shadow .25s ease}
+  .btn:hover{transform:translateY(-2px)}
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track,.hero::before,.hero::after,.hero-name .grad{animation:none}
+  }
+
   /* stats */
   .stats{background:var(--bg)}
   .stat-card{
@@ -291,32 +325,37 @@
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="wrap">
-    <div class="hero-name fade">Raiki <span class="grad">Yamamoto</span></div>
-    <h1 class="fade" data-i18n-html="hero_h1">まだ見ぬ<span class="blue">世界</span>へ。</h1>
-    <div class="hero-titles fade">
-      <span style="margin:0" data-i18n="title1">懸け橋ブック代表</span><span>／</span><span style="margin:0" data-i18n="title2">HabitAI代表</span><span>／</span><span style="margin:0" data-i18n="title3">世界一周大学プロデューサー</span>
-    </div>
-    <p class="lead fade" data-i18n="hero_lead">つながり、AI、旅。鹿児島出身の若手グローバル起業家。日本人が、日本の未来にワクワクできる社会をつくります。</p>
-    <div class="fade"><span class="badge" data-i18n="hero_badge">LinkedIn フォロワー 7,300</span></div>
-    <p class="hero-note fade" data-i18n="hero_note">現在地は東京。日本全国、世界各国を飛び回っています。</p>
-
-    <div class="hero-visual fade">
-      <div class="hero-photo">
-        <img src="profile.jpg" alt="Raiki Yamamoto">
-        <div class="hp-plate">
-          <div class="hp-name" data-i18n="pname">山元 来輝</div>
-          <div class="hp-role" data-i18n="prole">懸け橋ブック代表／HabitAI代表／世界一周大学プロデューサー</div>
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="hero-name fade">Raiki <span class="grad">Yamamoto</span></div>
+        <h1 class="fade" data-i18n-html="hero_h1">まだ見ぬ<span class="blue">世界</span>へ。</h1>
+        <div class="hero-titles fade">
+          <span style="margin:0" data-i18n="title1">懸け橋ブック代表</span><span>／</span><span style="margin:0" data-i18n="title2">HabitAI代表</span><span>／</span><span style="margin:0" data-i18n="title3">世界一周大学プロデューサー</span>
+        </div>
+        <p class="lead fade" data-i18n="hero_lead">つながり、AI、旅。鹿児島出身の若手グローバル起業家。日本人が、日本の未来にワクワクできる社会をつくります。</p>
+        <div class="fade"><span class="badge" data-i18n="hero_badge">LinkedIn フォロワー 7,300</span></div>
+        <p class="hero-note fade" data-i18n="hero_note">現在地は東京。日本全国、世界各国を飛び回っています。</p>
+      </div>
+      <div class="hero-visual fade">
+        <div class="hero-photo">
+          <img src="talk.jpg" alt="Raiki Yamamoto" id="heroImg">
+          <div class="hp-chip"><span class="hp-chip-num"><span data-count="7300">0</span></span><span class="hp-chip-label" data-i18n="stat_label">LinkedInフォロワー</span></div>
+          <div class="hp-plate">
+            <div class="hp-name" data-i18n="pname">山元 来輝</div>
+            <div class="hp-role" data-i18n="prole">懸け橋ブック代表／HabitAI代表／世界一周大学プロデューサー</div>
+          </div>
         </div>
       </div>
     </div>
   </div>
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="mqTrack"></div></div>
 </section>
 
 <!-- STATS -->
 <section class="stats" style="padding-top:20px">
   <div class="wrap">
     <div class="stat-card fade">
-      <div class="stat-num">7,300</div>
+      <div class="stat-num"><span data-count="7300">0</span></div>
       <div class="stat-label" data-i18n="stat_label">LinkedInフォロワー</div>
       <div class="stat-sub" data-i18n="stat_sub">活動の中心はLinkedIn。日々の学びと実践を発信しています。</div>
     </div>
@@ -420,12 +459,12 @@
     <p class="lead fade" data-i18n="works_lead">各項目をクリックすると、詳しい内容が開きます。</p>
     <div class="work-list fade" id="workList"></div>
     <div class="gallery fade">
-      <figure><img src="moriage1.jpg" alt="Moriage JAPAN"><figcaption data-i18n="g1">モリアゲJAPAN 第1回開催の様子（2026.11.16）</figcaption></figure>
-      <figure><img src="linkedin-talk.jpg" alt="LinkedIn office talk"><figcaption data-i18n="g3">LinkedInオフィスにて、世界一周大学向けの講演会を主催</figcaption></figure>
-      <figure><img src="linkedin-group.jpg" alt="LinkedIn office meetup"><figcaption data-i18n="g4">LinkedInオフィスでの講演会の参加者と</figcaption></figure>
-      <figure><img src="lscw.jpg" alt="LinkedIn Student Career Week"><figcaption data-i18n="g2">世界一周大学がLinkedIn Student Career Week（LSCW）に出展</figcaption></figure>
-      <figure><img src="friends.jpg" alt="With a friend"><figcaption data-i18n="g5">モリアゲJAPANを一緒に立ち上げた鈴木孝輔さんと</figcaption></figure>
-      <figure><img src="evening.jpg" alt="Evening event"><figcaption data-i18n="g7">中川いち朗さんと</figcaption></figure>
+      <figure class="fade"><img src="moriage1.jpg" alt="Moriage JAPAN"><figcaption data-i18n="g1">モリアゲJAPAN 第1回開催の様子（2026.11.16）</figcaption></figure>
+      <figure class="fade"><img src="linkedin-talk.jpg" alt="LinkedIn office talk"><figcaption data-i18n="g3">LinkedInオフィスにて、世界一周大学向けの講演会を主催</figcaption></figure>
+      <figure class="fade"><img src="linkedin-group.jpg" alt="LinkedIn office meetup"><figcaption data-i18n="g4">LinkedInオフィスでの講演会の参加者と</figcaption></figure>
+      <figure class="fade"><img src="lscw.jpg" alt="LinkedIn Student Career Week"><figcaption data-i18n="g2">世界一周大学がLinkedIn Student Career Week（LSCW）に出展</figcaption></figure>
+      <figure class="fade"><img src="friends.jpg" alt="With a friend"><figcaption data-i18n="g5">モリアゲJAPANを一緒に立ち上げた鈴木孝輔さんと</figcaption></figure>
+      <figure class="fade"><img src="evening.jpg" alt="Evening event"><figcaption data-i18n="g7">中川いち朗さんと</figcaption></figure>
     </div>
   </div>
 </section>
@@ -484,7 +523,7 @@
     <div class="sec-label fade">Profile</div>
     <h2 class="fade" data-i18n-html="profile_h2">プロフィール。</h2>
     <div class="profile-box fade">
-      <img src="talk.jpg" alt="Raiki Yamamoto">
+      <img src="profile.jpg" alt="Raiki Yamamoto">
       <div>
         <div class="pf-name"><span style="font-style:normal;color:var(--ink);margin:0" data-i18n="pf_name">山元 来輝</span><span>Raiki Yamamoto</span></div>
         <ul>
@@ -951,6 +990,23 @@ window.addEventListener("scroll", ()=>{
 
 /* 初期描画（デフォルトは日本語） */
 setLang("ja");
+
+  /* marquee */
+  const MQ = ["HabitAI","懸け橋ブック","世界一周大学","モリアゲJAPAN","第二の脳","LinkedIn","習慣 × マインドセット × AI","Kakehashi Book","Second Brain"];
+  const mqEl = document.getElementById("mqTrack");
+  if (mqEl){ const h = MQ.map(t=>`<span class="mq-item">${t}<b>✦</b></span>`).join(""); mqEl.innerHTML = h + h; }
+  /* counters */
+  const cObs = new IntersectionObserver(es=>{ es.forEach(e=>{ if(!e.isIntersecting) return; const el=e.target; cObs.unobserve(el); const target=+el.dataset.count; const t0=performance.now(); const dur=1400; const step=t=>{ const pr=Math.min(1,(t-t0)/dur); el.textContent = Math.floor(target*(1-Math.pow(1-pr,3))).toLocaleString("en-US"); if(pr<1) requestAnimationFrame(step); }; requestAnimationFrame(step); }); },{threshold:.4});
+  document.querySelectorAll("[data-count]").forEach(el=>cObs.observe(el));
+  /* gallery stagger */
+  document.querySelectorAll(".gallery figure").forEach((f,i)=>{ f.style.transitionDelay = (i*80)+"ms"; });
+  /* hero parallax */
+  const heroImg = document.getElementById("heroImg");
+  if (heroImg && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    heroImg.style.transform = "scale(1.08)";
+    let ticking=false;
+    window.addEventListener("scroll",()=>{ if(ticking) return; ticking=true; requestAnimationFrame(()=>{ const y=window.scrollY; if(y<900){ heroImg.style.transform = `translateY(${y*0.05}px) scale(1.08)`; } ticking=false; }); },{passive:true});
+  }
 </script>
 </body>
 </html>
