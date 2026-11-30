@@ -132,6 +132,19 @@
     .marquee-track,.hero::before,.hero::after,.hero-name .grad{animation:none}
   }
   /* scroll motion v2 */
+  .special{background:linear-gradient(160deg,#0d1b3e,#132c63 55%,#0d1b3e);color:#eaf0ff}
+  .special h2{color:#fff}
+  .sp-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;margin-top:36px;align-items:start}
+  @media(max-width:900px){ .sp-grid{grid-template-columns:1fr} }
+  .sp-point{margin-bottom:30px}
+  .sp-k{font-size:12px;font-weight:900;letter-spacing:.22em;color:#7cc4ff;text-transform:uppercase;margin-bottom:8px}
+  .sp-point p{color:#c9d8f8;font-size:15.5px;line-height:1.95}
+  .sp-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .sp-photos figure{margin:0;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.06)}
+  .sp-photos img{width:100%;object-fit:cover;display:block;aspect-ratio:4/3}
+  .sp-photos .wide{grid-column:1/-1}
+  .sp-photos .wide img{aspect-ratio:16/8}
+  .sp-photos figcaption{font-size:11.5px;color:#9db4e8;font-weight:700;padding:7px 10px}
   .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:400}
   .fade{transform:translateY(30px);transition:opacity .9s cubic-bezier(.22,.61,.21,1),transform .9s cubic-bezier(.22,.61,.21,1)}
   .fade-left{opacity:0;transform:translateX(-38px);transition:opacity .9s cubic-bezier(.22,.61,.21,1),transform .9s cubic-bezier(.22,.61,.21,1)}
@@ -402,6 +415,38 @@
   </div>
 </section>
 
+
+<!-- SPECIAL -->
+<section class="special" id="special">
+  <div class="wrap">
+    <div class="sec-label fade" style="color:#8fb4ff">Special</div>
+    <h2 class="fade" data-i18n-html="sp_h2">AIは、<span class="blue" style="color:#7cc4ff">一次情報</span>で学ぶ。</h2>
+    <div class="sp-grid">
+      <div class="sp-points">
+        <div class="sp-point fade">
+          <div class="sp-k">Company Visits</div>
+          <p data-i18n="sp_p1">留学時代、年に2回ほど、シアトル・サンフランシスコ・シリコンバレーのGAFAをはじめとするトップ企業を訪問するイベントに、企画・運営側としても、参加者としても関わってきました。</p>
+        </div>
+        <div class="sp-point fade">
+          <div class="sp-k">Mindset</div>
+          <p data-i18n="sp_p2">現地で学んだのは、トップ企業で働く人たちのマインドセットと、AIの最新情報。そこでつながったGAFA社員の方々とは今もつながりを持ち、AIをサンフランシスコ・シリコンバレーという「一次情報」から学び続けています。</p>
+        </div>
+        <div class="sp-point fade">
+          <div class="sp-k">Now &amp; Next</div>
+          <p data-i18n="sp_p3">2027年2月には再びシリコンバレーへ。AIが実際にどう使われ、最先端がどうなっているのかを学びに行きます。今後も年に2〜3回はアメリカに渡り、現地のAIの最新情報とマインドセットを養い続けます。</p>
+        </div>
+      </div>
+      <div class="sp-photos fade">
+        <figure class="wide"><img src="ms-arch.jpg" alt="Microsoft campus"><figcaption data-i18n="sp_c1">Microsoftのキャンパスにて</figcaption></figure>
+        <figure><img src="google-hq.jpg" alt="Google HQ"><figcaption data-i18n="sp_c2">Google本社前にて</figcaption></figure>
+        <figure><img src="meta-hq.jpg" alt="Meta HQ"><figcaption data-i18n="sp_c3">Meta本社前にて</figcaption></figure>
+        <figure><img src="linkedin-hq.jpg" alt="LinkedIn HQ"><figcaption data-i18n="sp_c4">LinkedIn本社前にて</figcaption></figure>
+        <figure><img src="ms-sign.jpg" alt="Microsoft"><figcaption data-i18n="sp_c5">Microsoftにて、参加者のみんなと</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- VISION -->
 <section class="vision" id="vision">
   <div class="watermark">Vision 2036</div>
@@ -652,6 +697,11 @@ const I18N = {
     w4_p: "技術に限らず、IPや食など「日本のいいもの」を、人材・情報・コネクションという側面から世界へ広める支援ができるようになる。",
     works_h2: 'いま、<span class="blue">取り組んでいる</span>こと。',
     works_lead: "各項目をクリックすると、詳しい内容が開きます。",
+    sp_h2: 'AIは、<span class="blue" style="color:#7cc4ff">一次情報</span>で学ぶ。',
+    sp_p1: "留学時代、年に2回ほど、シアトル・サンフランシスコ・シリコンバレーのGAFAをはじめとするトップ企業を訪問するイベントに、企画・運営側としても、参加者としても関わってきました。",
+    sp_p2: "現地で学んだのは、トップ企業で働く人たちのマインドセットと、AIの最新情報。そこでつながったGAFA社員の方々とは今もつながりを持ち、AIをサンフランシスコ・シリコンバレーという「一次情報」から学び続けています。",
+    sp_p3: "2027年2月には再びシリコンバレーへ。AIが実際にどう使われ、最先端がどうなっているのかを学びに行きます。今後も年に2〜3回はアメリカに渡り、現地のAIの最新情報とマインドセットを養い続けます。",
+    sp_c1: "Microsoftのキャンパスにて", sp_c2: "Google本社前にて", sp_c3: "Meta本社前にて", sp_c4: "LinkedIn本社前にて", sp_c5: "Microsoftにて、参加者のみんなと",
     g1: "モリアゲJAPAN 第1回開催の様子（2026.11.16）", g2: "世界一周大学がLinkedIn Student Career Week（LSCW）に出展", g3: "LinkedInオフィスにて、世界一周大学向けの講演会を主催", g4: "LinkedInオフィスでの講演会の参加者と", g5: "モリアゲJAPANを一緒に立ち上げた鈴木孝輔さんと", g7: "中川いち朗さんと",
     lec_h2: '講演・登壇・<span class="blue">主催</span>実績。',
     lec1: "SPIKES（東京イノベーションベース）にて、有路翔太（bioshok）と「AIは人類を滅ぼすのか」をテーマに対談登壇",
@@ -720,6 +770,11 @@ const I18N = {
     w4_p: "To become someone who can help spread the good things of Japan — not only technology, but also IP and food — to the world, through people, information, and connections.",
     works_h2: 'What I am <span class="blue">working on</span> now.',
     works_lead: "Click any item to see the details.",
+    sp_h2: 'Learning AI from <span class="blue" style="color:#7cc4ff">primary sources</span>.',
+    sp_p1: "During my study abroad, about twice a year I took part in company-visit events to top companies — GAFA and others — in Seattle, San Francisco and Silicon Valley, both as part of the organizing team and as a participant.",
+    sp_p2: "What I learned there was the mindset of people working at top companies, and the very latest in AI. I am still connected with the GAFA employees I met, and I keep learning AI from primary sources — San Francisco and Silicon Valley themselves.",
+    sp_p3: "In February 2027 I will return to Silicon Valley to see how AI is actually being used and where the frontier is now. I plan to keep traveling to the US two to three times a year, absorbing the latest AI developments and the local mindset firsthand.",
+    sp_c1: "At the Microsoft campus", sp_c2: "In front of Google HQ", sp_c3: "In front of Meta HQ", sp_c4: "In front of LinkedIn HQ", sp_c5: "At Microsoft, with fellow participants",
     g1: "Moriage JAPAN Vol. 1 in session (Nov 16, 2026)", g2: "Sekai Isshu Daigaku exhibiting at LinkedIn Student Career Week (LSCW)", g3: "Hosting a seminar for Sekai Isshu Daigaku at the LinkedIn office", g4: "With participants at the LinkedIn office seminar", g5: "With Kosuke Suzuki, co-founder of Moriage JAPAN", g7: "With Ichiro Nakagawa",
     lec_h2: 'Talks, appearances, and events <span class="blue">hosted</span>.',
     lec1: "Panel talk at SPIKES (Tokyo Innovation Base) with Shota Ariji (bioshok) on the theme “Will AI destroy humanity?”",
