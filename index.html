@@ -324,6 +324,14 @@
   .foot-links{display:flex;gap:22px;font-size:14px;font-weight:700;flex-wrap:wrap}
   .foot-links a:hover{color:#fff}
   .foot-copy{margin-top:28px;font-size:12.5px;color:#64748b}
+  /* lightbox */
+  .zoomable{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;background:rgba(5,8,20,.92);display:none;align-items:center;justify-content:center;z-index:2000;padding:24px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:min(1100px,94vw);max-height:88vh;object-fit:contain;border-radius:10px;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+  .lightbox figcaption{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#e8eaf2;font-size:14px;font-weight:700;padding:0 20px}
+  .lightbox-close{position:absolute;top:16px;right:20px;background:rgba(255,255,255,.12);color:#fff;border:none;width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;line-height:1}
+  .lightbox-close:hover{background:rgba(255,255,255,.25)}
 </style>
 </head>
 <body>
@@ -645,6 +653,13 @@
     <div class="m-detail" id="modalDetail"></div>
     <div class="m-links" id="modalLinks"></div>
   </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">✕</button>
+  <img id="lightboxImg" alt="">
+  <figcaption id="lightboxCap"></figcaption>
 </div>
 
 <script>
@@ -1069,6 +1084,33 @@ setLang("ja");
   document.querySelectorAll("[data-count]").forEach(el=>cObs.observe(el));
   /* gallery stagger */
   document.querySelectorAll(".gallery figure").forEach((f,i)=>{ f.style.transitionDelay = (i*80)+"ms"; });
+
+  /* lightbox: click any photo to enlarge */
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightboxImg");
+  const lbCap = document.getElementById("lightboxCap");
+  function openLightbox(img){
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || "";
+    const fig = img.closest("figure");
+    const cap = fig ? fig.querySelector("figcaption") : null;
+    lbCap.textContent = cap ? cap.textContent : (img.alt || "");
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeLightbox(){
+    lb.classList.remove("open");
+    document.body.style.overflow = "";
+    lbImg.src = "";
+  }
+  document.querySelectorAll("img").forEach(img=>{
+    if(img.id === "lightboxImg") return;
+    img.classList.add("zoomable");
+    img.addEventListener("click", ()=> openLightbox(img));
+  });
+  document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+  lb.addEventListener("click", e=>{ if(e.target !== lbImg) closeLightbox(); });
+  document.addEventListener("keydown", e=>{ if(e.key === "Escape" && lb.classList.contains("open")) closeLightbox(); });
   /* hero parallax */
   const heroImg = document.getElementById("heroImg");
   if (heroImg && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
